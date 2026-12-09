@@ -335,216 +335,6 @@
     /* ================= REPORT SELECTOR TABS ================= */
     .report-tabs {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-    .report-tab {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .report-tab:hover { border-color: var(--border-light); background: var(--bg-elevated); }
-    .report-tab.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-    .report-tab strong { font-size: 12.5px; color: var(--text-main); }
-    .report-tab.active strong { color: var(--accent); }
-    .report-tab span { font-size: 11px; color: var(--text-dim); }
-
-    /* ================= TABLES ================= */
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-dim);
-      background: rgba(26, 32, 44, 0.65);
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      vertical-align: middle;
-    }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr.clickable { cursor: pointer; transition: background 0.12s; }
-    tbody tr.clickable:hover { background: var(--bg-elevated); }
-    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-    /* ================= FORMS & FILTERS ================= */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      justify-content: space-between;
-    }
-    .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-group label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-
-    /* ================= PROGRESS BARS ================= */
-    .bar-track { width: 100%; height: 7px; background: var(--bg-main); border-radius: 99px; overflow: hidden; margin-top: 6px; }
-    .bar-fill { height: 100%; border-radius: 99px; }
-
-    /* ================= MODALS (CRITICAL FLEX SCROLL FIX) ================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.76);
-      backdrop-filter: blur(4px);
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .modal-lg { max-width: 860px; }
-    .modal-xl { max-width: 980px; }
-
-    .modal-form {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    .modal-header {
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-      background: var(--bg-surface);
-    }
-    .modal-header h3 { font-size: 15px; font-weight: 700; }
-
-    .modal-sticky-sub {
-      padding: 12px 20px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(26, 32, 44, 0.5);
-      flex-shrink: 0;
-    }
-
-    .modal-body {
-      padding: 20px;
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      flex-shrink: 0;
-      background: var(--bg-surface);
-    }
-
-    .footer-summary {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-    }
-    .footer-summary div span { color: var(--text-muted); margin-right: 4px; }
-
-    /* ================= RECEIPT PAPER (WHITE PRINT VIEW) ================= */
-    .receipt-paper {
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 10px;
-      padding: 26px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-    }
-    .receipt-paper table { color: #0f172a; margin: 14px 0; }
-    .receipt-paper th {
-      background: #0f172a;
-      color: #ffffff;
-      border: 1px solid #0f172a;
-      padding: 8px 10px;
-    }
-    .receipt-paper td {
-      border: 1px solid #cbd5e1;
-      padding: 8px 10px;
-      color: #1e293b;
-    }
-    .receipt-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      gap: 12px;
-    }
-    .receipt-totals {
-      margin-left: auto;
-      width: 100%;
-      max-width: 320px;
-      font-size: 13px;
-    }
-    .receipt-totals-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      border-bottom: 1px dashed #cbd5e1;
-    }
-    .receipt-totals-row.grand {
-      font-size: 15px;
-      font-weight: 800;
-      border-bottom: 2px solid #0f172a;
-      padding: 7px 0;
-      color: #0f172a;
-    }
-    .mutabakat-box {
-      margin-top: 16px;
-      padding: 12px 16px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid #0284c7;
-      border-radius: 6px;
-      display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
@@ -647,18 +437,49 @@
       .mutabakat-box { grid-template-columns: 1fr; }
     }
 
-    @media print {
-      body * { visibility: hidden !important; }
-      #print-zone, #print-zone * { visibility: visible !important; }
-      #print-zone {
-        position: absolute !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-      }
+    /* ================= AI LOADING & WARNING BANNERS ================= */
+    .ai-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, rgba(14,165,233,0.12), rgba(16,185,129,0.08));
+      border: 1px solid rgba(14,165,233,0.3);
+    }
+    .stock-warn-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: var(--amber);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .stock-warn-banner.show { display: flex; }
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255,255,255,0.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .unmatched-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--amber);
+    }
       .no-print { display: none !important; }
     }
   </style>
@@ -726,6 +547,10 @@
       <button class="nav-item" data-nav="cariler" onclick="navigate('cariler')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         Cariler &amp; Ekstre
+      </button>
+      <button class="nav-item" data-nav="urunler" onclick="navigate('urunler')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Ürünler / Stok
       </button>
       <button class="nav-item" data-nav="raporlar" onclick="navigate('raporlar')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -847,12 +672,71 @@
     </div>
   </div>
 
+  <!-- 2B. Ürün Ekle / Düzenle Modalı (Hibrit Ürün Kodu) -->
+  <div id="modal-product" class="modal-backdrop" style="z-index:70;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="prod-modal-title">Yeni Ürün Ekle</h3>
+        <button class="btn btn-icon" onclick="closeModal('modal-product')">✕</button>
+      </div>
+      <form class="modal-form" onsubmit="saveProduct(event)">
+        <input type="hidden" id="prod-id" />
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Ürün Kodu (Otomatik / Özel Barkod) *</label>
+              <input type="text" id="prod-code" class="text-input" required placeholder="URN-001" />
+            </div>
+            <div class="form-group">
+              <label>Birim *</label>
+              <select id="prod-unit" class="select-input">
+                <option value="Adet">Adet</option>
+                <option value="Koli">Koli</option>
+                <option value="Paket">Paket</option>
+                <option value="Kg">Kg</option>
+                <option value="Metre">Metre</option>
+                <option value="Takım">Takım</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ürün Adı *</label>
+            <input type="text" id="prod-name" class="text-input" required placeholder="Örn: Oversize Tişört Siyah" />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Varsayılan Alış Fiyatı (₺)</label>
+              <input type="number" step="any" min="0" id="prod-buy" class="text-input" placeholder="0.00" />
+            </div>
+            <div class="form-group">
+              <label>Varsayılan Satış Fiyatı (₺)</label>
+              <input type="number" step="any" min="0" id="prod-sell" class="text-input" placeholder="0.00" />
+            </div>
+          </div>
+          <p class="text-muted" style="font-size:11.5px;">Stok miktarı, kesilen alış ve satış fişlerine göre otomatik hesaplanır.</p>
+        </div>
+        <div class="modal-footer">
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn" onclick="closeModal('modal-product')">İptal</button>
+            <button type="submit" class="btn btn-primary">Ürünü Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 3. ÇOK KALEMLİ FİŞ MODALI (SABİT ÜST/ALT BAR + KAYDIRILABİLİR GÖVDE) -->
   <div id="modal-receipt" class="modal-backdrop">
     <div class="modal modal-xl">
       <div class="modal-header">
         <h3>Yeni Fiş Düzenle</h3>
-        <button class="btn btn-icon" onclick="closeModal('modal-receipt')">✕</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <label id="btn-ai-scan" class="btn btn-green btn-sm" style="cursor:pointer;">
+            <span id="ai-scan-label">📷 Fotoğraftan Fiş Oku (AI)</span>
+            <input type="file" id="ai-receipt-file" accept="image/*" style="display:none;" onchange="handleAIReceiptScan(event)" />
+          </label>
+          <button class="btn btn-icon" onclick="closeModal('modal-receipt')">✕</button>
+        </div>
       </div>
       <form class="modal-form" onsubmit="saveReceipt(event)">
         <!-- SABİT ÜST BİLGİLER -->
@@ -860,7 +744,7 @@
           <div class="form-grid-4">
             <div class="form-group">
               <label>Fiş Türü *</label>
-              <select id="rec-type" class="select-input" onchange="populateReceiptCaris()">
+              <select id="rec-type" class="select-input" onchange="onReceiptTypeChange()">
                 <option value="satis">Satış Fişi</option>
                 <option value="alis">Alış Fişi</option>
                 <option value="iade">İade Fişi</option>
@@ -883,21 +767,28 @@
 
         <!-- KAYDIRILABİLİR GÖVDE -->
         <div class="modal-body" id="rec-scroll-body">
+          <div id="stock-warn-banner" class="stock-warn-banner">
+            ⚠️ <span>Uyarı: Seçili bazı ürünlerde satış miktarı mevcut stoğu aştığı için stok eksiye düşüyor (kaydı engellemez).</span>
+          </div>
+
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span class="label-xs" style="margin:0;">Ürün Satırları</span>
-              <button type="button" class="btn btn-primary btn-sm" onclick="addReceiptRow(true)">+ Satır Ekle</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <span class="label-xs" style="margin:0;">Ürün Satırları (Stok Otomatik Güncellenir)</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-sm" onclick="openQuickProductFromReceipt()">+ Yeni Ürün Tanımla</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="addReceiptRow(true)">+ Satır Ekle</button>
+              </div>
             </div>
             <div class="table-wrap" style="border:1px solid var(--border); border-radius:8px;">
               <table>
                 <thead>
                   <tr>
-                    <th style="min-width:210px;">Ürün Adı</th>
+                    <th style="min-width:250px;">Ürün Seçimi (Kod | Ad | Stok)</th>
                     <th style="width:90px;">Miktar</th>
-                    <th style="width:105px;">Birim</th>
-                    <th style="width:125px;">Birim Fiyat (₺)</th>
-                    <th style="width:120px;" class="num">Satır Toplamı</th>
-                    <th style="width:44px;"></th>
+                    <th style="width:100px;">Birim</th>
+                    <th style="width:120px;">Birim Fiyat (₺)</th>
+                    <th style="width:115px;" class="num">Toplam</th>
+                    <th style="width:42px;"></th>
                   </tr>
                 </thead>
                 <tbody id="rec-rows"></tbody>
@@ -1078,7 +969,8 @@
       settings: {
         password: '',
         driveUrl: '',
-        autoSync: false
+        autoSync: false,
+        geminiKey: ''
       },
       companies: []
     };
@@ -1086,13 +978,12 @@
     let currentView = 'dashboard';
     let currentReceiptPreviewId = null;
     let currentEkstreCariId = null;
+    let pendingQuickProductRow = null;
     let fisFilter = { type: 'all', search: '' };
     let kasaFilter = { method: 'all', direction: 'all', search: '' };
     let cariFilter = { type: 'all', search: '' };
-    let reportState = { active: 'top_purchased_products', start: '', end: '' };
-
-    // --- YARDIMCI FONKSİYONLAR ---
-    const uid = () => 'cx_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    let prodFilter = { search: '' };
+    let reportState = { active: 'top_sold_products', start: '', end: '' };
 
     function fmtTL(n) {
       return new Intl.NumberFormat('tr-TR', {
@@ -1154,7 +1045,12 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.companies)) {
             state = parsed;
-            if (!state.settings) state.settings = { password: '', driveUrl: '', autoSync: false };
+            if (!state.settings) state.settings = { password: '', driveUrl: '', autoSync: false, geminiKey: '' };
+            if (typeof state.settings.geminiKey === 'undefined') state.settings.geminiKey = '';
+            state.companies.forEach(c => {
+              if (!Array.isArray(c.products)) c.products = [];
+              if (typeof c.productSeq !== 'number') c.productSeq = c.products.length;
+            });
             if (state.companies.length > 0 && !state.companies.some(c => c.id === state.activeCompanyId)) {
               state.activeCompanyId = state.companies[0].id;
             }
@@ -1164,7 +1060,7 @@
       } catch (e) { console.error(e); }
       state = {
         activeCompanyId: null,
-        settings: { password: '', driveUrl: '', autoSync: false },
+        settings: { password: '', driveUrl: '', autoSync: false, geminiKey: '' },
         companies: []
       };
     }
@@ -1345,7 +1241,7 @@
         if (c) { c.name = name; c.sector = sector; }
         toast('Firma bilgileri güncellendi.');
       } else {
-        const newC = { id: uid(), name, sector, receiptSeq: 0, caris: [], receipts: [], payments: [] };
+        const newC = { id: uid(), name, sector, receiptSeq: 0, productSeq: 0, products: [], caris: [], receipts: [], payments: [] };
         state.companies.push(newC);
         state.activeCompanyId = newC.id;
         toast(`"${name}" firması oluşturuldu.`);
@@ -1385,13 +1281,30 @@
         cariMap[c.id] = { cari: c, totalPurchase: 0, totalSale: 0, balance: 0 };
       });
 
+      const productStockMap = {};
+      (comp.products || []).forEach(p => {
+        productStockMap[p.id] = 0;
+      });
+
       comp.receipts.forEach(r => {
         const s = cariMap[r.cariId];
-        if (!s) return;
-        const amt = Number(r.grandTotal) || 0;
-        if (r.type === 'alis') s.totalPurchase += amt;
-        if (r.type === 'satis') s.totalSale += amt;
-        s.balance += getReceiptBalanceEffect(r, s.cari);
+        if (s) {
+          const amt = Number(r.grandTotal) || 0;
+          if (r.type === 'alis') s.totalPurchase += amt;
+          if (r.type === 'satis') s.totalSale += amt;
+          s.balance += getReceiptBalanceEffect(r, s.cari);
+        }
+
+        (r.items || []).forEach(it => {
+          if (!it.productId || typeof productStockMap[it.productId] === 'undefined') return;
+          const q = Number(it.qty) || 0;
+          if (r.type === 'alis') productStockMap[it.productId] += q;
+          else if (r.type === 'satis') productStockMap[it.productId] -= q;
+          else if (r.type === 'iade') {
+            const cari = s ? s.cari : null;
+            productStockMap[it.productId] += (cari && cari.type === 'tedarikci') ? -q : +q;
+          }
+        });
       });
 
       const cashMethods = {
@@ -1407,6 +1320,20 @@
           if (p.direction === 'al') s.balance -= amt;
           else s.balance += amt;
         }
+        if (cashMethods[p.method]) {
+          if (p.direction === 'al') { cashMethods[p.method].in += amt; cashMethods[p.method].net += amt; }
+          else { cashMethods[p.method].out += amt; cashMethods[p.method].net -= amt; }
+        }
+      });
+
+      let totalReceivable = 0, totalPayable = 0;
+      Object.values(cariMap).forEach(s => {
+        if (s.balance > 0.005) totalReceivable += s.balance;
+        else if (s.balance < -0.005) totalPayable += Math.abs(s.balance);
+      });
+
+      return { cariMap, productStockMap, cashMethods, totalReceivable, totalPayable };
+    }
         if (cashMethods[p.method]) {
           if (p.direction === 'al') { cashMethods[p.method].in += amt; cashMethods[p.method].net += amt; }
           else { cashMethods[p.method].out += amt; cashMethods[p.method].net -= amt; }
@@ -1467,8 +1394,9 @@
         fisler: ['Fişler (+KDV)', 'Çok kalemli ürün alış, satış ve iade fişleri'],
         kasa: ['Kasa & Ödemeler', 'Ödeme Al / Ödeme Yap hareketleri'],
         cariler: ['Cariler & Ekstre', 'Müşteri ve tedarikçi listesi ile cari ekstreler'],
-        raporlar: ['Raporlar', 'Ürün, müşteri, tedarikçi analizleri ve genel mizan'],
-        ayarlar: ['Ayarlar & Drive Senkron', 'Google Drive yedekleme, şifre ve veri yönetimi']
+        urunler: ['Ürünler / Stok', 'Hibrit ürün kodları ve fişe bağlı otomatik stok takibi'],
+        raporlar: ['Raporlar', 'Ürün, müşteri, tedarikçi analizleri, mizan ve stok raporu'],
+        ayarlar: ['Ayarlar & Drive Senkron', 'Google Drive yedekleme, Gemini AI ve şifre yönetimi']
       };
       document.getElementById('page-title').textContent = meta[view][0];
       document.getElementById('page-sub').textContent = comp ? `${comp.name} — ${meta[view][1]}` : 'CariX Ön Muhasebe Sistemi';
@@ -1498,6 +1426,7 @@
       else if (currentView === 'fisler') renderFisler(root);
       else if (currentView === 'kasa') renderKasa(root);
       else if (currentView === 'cariler') renderCariler(root);
+      else if (currentView === 'urunler') renderUrunler(root);
       else if (currentView === 'raporlar') renderRaporlar(root);
     }
 
@@ -1683,6 +1612,7 @@
       document.getElementById('rec-discount').value = '0';
       document.getElementById('rec-kdv-rate').value = '20';
       document.getElementById('rec-advance').value = '';
+      document.getElementById('ai-receipt-file').value = '';
       populateReceiptCaris();
 
       document.getElementById('rec-rows').innerHTML = '';
@@ -1691,42 +1621,299 @@
       openModal('modal-receipt');
     }
 
-    function populateReceiptCaris() {
-      const comp = getCompany();
-      const type = document.getElementById('rec-type').value;
-      const sorted = [...comp.caris].sort((a, b) => {
-        const pref = type === 'satis' ? 'musteri' : 'tedarikci';
-        return (a.type === pref ? -1 : 1) - (b.type === pref ? -1 : 1);
-      });
-      document.getElementById('rec-cari').innerHTML = sorted.map(c =>
-        `<option value="${c.id}">${esc(c.name)} (${c.type === 'musteri' ? 'Müşteri' : c.type === 'tedarikci' ? 'Tedarikçi' : 'Her İkisi'})</option>`
-      ).join('');
+    function onReceiptTypeChange() {
+      populateReceiptCaris();
+      recalcReceipt();
     }
 
-    function addReceiptRow(scrollToNew = false) {
+    function buildProductOptionsHTML(selectedId = '') {
+      const comp = getCompany();
+      const m = computeCompanyMetrics(comp);
+      const opts = (comp.products || []).map(p => {
+        const st = m.productStockMap[p.id] ?? 0;
+        return `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${esc(p.code)} | ${esc(p.name)} (Stok: ${st} ${esc(p.unit)})</option>`;
+      });
+      return `<option value="">-- Ürün Seçin --</option>` + opts.join('');
+    }
+
+    function refreshAllReceiptProductSelects() {
+      document.querySelectorAll('#rec-rows .r-prod').forEach(sel => {
+        const current = sel.value;
+        sel.innerHTML = buildProductOptionsHTML(current);
+      });
+    }
+
+    function addReceiptRow(scrollToNew = false, prefill = null) {
       const tbody = document.getElementById('rec-rows');
       const tr = document.createElement('tr');
+      const selectedProdId = prefill && prefill.productId ? prefill.productId : '';
+      const unmatchedName = prefill && !selectedProdId && prefill.unmatchedName ? prefill.unmatchedName : '';
+
       tr.innerHTML = `
-        <td><input type="text" class="text-input r-name" required placeholder="Ürün adı yazın..." /></td>
-        <td><input type="number" step="any" min="0.01" class="text-input r-qty" required value="1" oninput="recalcReceipt()" /></td>
+        <td>
+          <select class="select-input r-prod" required onchange="onRowProductChange(this)">
+            ${buildProductOptionsHTML(selectedProdId)}
+          </select>
+          ${unmatchedName ? `
+            <div class="unmatched-chip">
+              <span>AI okudu: "<strong>${esc(unmatchedName)}</strong>"</span>
+              <button type="button" class="btn btn-sm" style="padding:2px 7px; font-size:11px;" onclick="quickCreateFromAI(this, '${esc(unmatchedName)}')">+ Ürün Ekle</button>
+            </div>
+          ` : ''}
+        </td>
+        <td><input type="number" step="any" min="0.01" class="text-input r-qty" required value="${prefill ? (prefill.qty || 1) : 1}" oninput="recalcReceipt()" /></td>
         <td>
           <select class="select-input r-unit">
-            <option value="Adet" selected>Adet</option>
-            <option value="Koli">Koli</option>
-            <option value="Paket">Paket</option>
-            <option value="Kg">Kg</option>
-            <option value="Metre">Metre</option>
-            <option value="Takım">Takım</option>
+            ${['Adet','Koli','Paket','Kg','Metre','Takım'].map(u => `<option value="${u}" ${prefill && prefill.unit === u ? 'selected' : ''}>${u}</option>`).join('')}
           </select>
         </td>
-        <td><input type="number" step="any" min="0" class="text-input r-price" required placeholder="0.00" oninput="recalcReceipt()" /></td>
+        <td><input type="number" step="any" min="0" class="text-input r-price" required placeholder="0.00" value="${prefill && prefill.price ? prefill.price : ''}" oninput="recalcReceipt()" /></td>
         <td class="num"><strong class="r-total">0,00 ₺</strong></td>
         <td class="num"><button type="button" class="btn btn-icon btn-red" onclick="this.closest('tr').remove(); recalcReceipt();">✕</button></td>
       `;
       tbody.appendChild(tr);
       if (scrollToNew) {
-        tr.querySelector('.r-name').focus();
+        tr.querySelector('.r-prod').focus();
         tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      recalcReceipt();
+    }
+
+    function onRowProductChange(sel) {
+      const tr = sel.closest('tr');
+      const comp = getCompany();
+      const prod = (comp.products || []).find(p => p.id === sel.value);
+      if (prod) {
+        tr.querySelector('.r-unit').value = prod.unit || 'Adet';
+        const recType = document.getElementById('rec-type').value;
+        const defPrice = recType === 'alis' ? prod.buyPrice : prod.sellPrice;
+        if (defPrice > 0 && !tr.querySelector('.r-price').value) {
+          tr.querySelector('.r-price').value = defPrice;
+        } else if (defPrice > 0) {
+          tr.querySelector('.r-price').value = defPrice;
+        }
+        const chip = tr.querySelector('.unmatched-chip');
+        if (chip) chip.remove();
+      }
+      recalcReceipt();
+    }
+
+    function openQuickProductFromReceipt() {
+      pendingQuickProductRow = null;
+      openProductModal(null);
+    }
+
+    function quickCreateFromAI(btn, name) {
+      const tr = btn.closest('tr');
+      pendingQuickProductRow = tr;
+      const unit = tr.querySelector('.r-unit').value;
+      const price = parseFloat(tr.querySelector('.r-price').value) || 0;
+      const isBuy = document.getElementById('rec-type').value === 'alis';
+      openProductModal(null, { name, unit, buyPrice: isBuy ? price : 0, sellPrice: isBuy ? 0 : price });
+    }
+
+    function recalcReceipt() {
+      const comp = getCompany();
+      const m = comp ? computeCompanyMetrics(comp) : { productStockMap: {} };
+      const recType = document.getElementById('rec-type').value;
+      let subtotal = 0;
+      const rowUsage = {};
+
+      document.querySelectorAll('#rec-rows tr').forEach(tr => {
+        const pid = tr.querySelector('.r-prod').value;
+        const q = parseFloat(tr.querySelector('.r-qty').value) || 0;
+        const p = parseFloat(tr.querySelector('.r-price').value) || 0;
+        const t = q * p;
+        subtotal += t;
+        tr.querySelector('.r-total').textContent = fmtTL(t);
+        if (pid) rowUsage[pid] = (rowUsage[pid] || 0) + q;
+      });
+
+      let goesNegative = false;
+      if (recType === 'satis') {
+        Object.entries(rowUsage).forEach(([pid, qty]) => {
+          const cur = m.productStockMap[pid] ?? 0;
+          if (cur - qty < 0) goesNegative = true;
+        });
+      }
+      document.getElementById('stock-warn-banner').classList.toggle('show', goesNegative);
+
+      const discount = parseFloat(document.getElementById('rec-discount').value) || 0;
+      const matrah = Math.max(0, subtotal - discount);
+      const kdvRate = parseFloat(document.getElementById('rec-kdv-rate').value) || 0;
+      const kdvAmount = matrah * (kdvRate / 100);
+      const grand = matrah + kdvAmount;
+
+      document.getElementById('calc-subtotal').textContent = fmtTL(subtotal);
+      document.getElementById('calc-kdv').textContent = fmtTL(kdvAmount);
+      document.getElementById('calc-grand').textContent = fmtTL(grand);
+    }
+
+    function saveReceipt(e) {
+      e.preventDefault();
+      const comp = getCompany();
+      const rows = Array.from(document.querySelectorAll('#rec-rows tr'));
+      if (rows.length === 0) { toast('En az bir ürün satırı ekleyin.', 'error'); return; }
+
+      const items = [];
+      for (const tr of rows) {
+        const productId = tr.querySelector('.r-prod').value;
+        const prod = (comp.products || []).find(p => p.id === productId);
+        if (!prod) { toast('Lütfen tüm satırlarda kayıtlı bir ürün seçin.', 'error'); return; }
+        const qty = parseFloat(tr.querySelector('.r-qty').value) || 0;
+        const price = parseFloat(tr.querySelector('.r-price').value) || 0;
+        items.push({
+          productId: prod.id,
+          code: prod.code,
+          name: prod.name,
+          qty,
+          unit: tr.querySelector('.r-unit').value,
+          price,
+          total: qty * price
+        });
+      }
+
+      const subtotal = items.reduce((s, i) => s + i.total, 0);
+      const discount = parseFloat(document.getElementById('rec-discount').value) || 0;
+      const matrah = Math.max(0, subtotal - discount);
+      const kdvRate = parseFloat(document.getElementById('rec-kdv-rate').value) || 0;
+      const kdvAmount = matrah * (kdvRate / 100);
+      const grandTotal = matrah + kdvAmount;
+      const advanceAmount = parseFloat(document.getElementById('rec-advance').value) || 0;
+      const advanceMethod = document.getElementById('rec-advance-method').value;
+
+      const rec = {
+        id: uid(),
+        no: document.getElementById('rec-no').value.trim(),
+        date: document.getElementById('rec-date').value,
+        type: document.getElementById('rec-type').value,
+        cariId: document.getElementById('rec-cari').value,
+        note: document.getElementById('rec-note').value.trim(),
+        items, subtotal, discount, matrah, kdvRate, kdvAmount, grandTotal, advanceAmount, advanceMethod
+      };
+
+      comp.receipts.push(rec);
+      comp.receiptSeq = (comp.receiptSeq || comp.receipts.length) + 1;
+
+      if (advanceAmount > 0) {
+        comp.payments.push({
+          id: uid(),
+          date: rec.date,
+          direction: rec.type === 'alis' ? 'yap' : 'al',
+          cariId: rec.cariId,
+          method: advanceMethod,
+          amount: advanceAmount,
+          desc: `${rec.no} Peşinat`,
+          receiptId: rec.id
+        });
+      }
+
+      saveState();
+      closeModal('modal-receipt');
+      renderView();
+      toast(`${rec.no} kaydedildi ve stoklar güncellendi.`);
+      openReceiptPreview(rec.id);
+    }
+
+    // --- FOTOĞRAFTAN OTOMATİK FİŞ OKUMA (GEMINI VISION API) ---
+    async function handleAIReceiptScan(e) {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+
+      const apiKey = (state.settings.geminiKey || '').trim();
+      if (!apiKey) {
+        toast('Önce Ayarlar > Gemini API Anahtarı kısmından anahtarınızı girin.', 'error');
+        return;
+      }
+
+      const label = document.getElementById('ai-scan-label');
+      const origText = label.innerHTML;
+      label.innerHTML = `<span class="spinner"></span> Fiş Okunuyor...`;
+
+      try {
+        const base64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(',')[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        const promptText = `Bu fiş veya fatura görselini oku ve SADECE geçerli bir JSON objesi döndür (markdown veya açıklama yazma). Şema:
+{
+  "cari_adi": "Firma veya müşteri adı (yoksa boş string)",
+  "tarih": "YYYY-MM-DD formatında tarih (yoksa boş string)",
+  "kdv_orani": 0 veya 10 veya 20,
+  "iskonto": sayısal iskonto tutarı (yoksa 0),
+  "kalemler": [
+    { "urun_adi": "Ürün adı", "miktar": sayı, "birim": "Adet|Koli|Paket|Kg|Metre|Takım", "birim_fiyat": sayı }
+  ]
+}`;
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inline_data: { mime_type: file.type || 'image/jpeg', data: base64 } }
+              ]
+            }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        if (!res.ok) throw new Error('API isteği başarısız (' + res.status + ')');
+        const json = await res.json();
+        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = rawText.replace(/```json|```/gi, '').trim();
+        const parsed = JSON.parse(cleaned);
+
+        const comp = getCompany();
+        if (parsed.tarih && /^\d{4}-\d{2}-\d{2}$/.test(parsed.tarih)) {
+          document.getElementById('rec-date').value = parsed.tarih;
+        }
+        if ([0, 10, 20].includes(Number(parsed.kdv_orani))) {
+          document.getElementById('rec-kdv-rate').value = String(parsed.kdv_orani);
+        }
+        if (parsed.iskonto > 0) {
+          document.getElementById('rec-discount').value = parsed.iskonto;
+        }
+        if (parsed.cari_adi) {
+          const q = parsed.cari_adi.toLowerCase();
+          const matchedCari = comp.caris.find(c => c.name.toLowerCase().includes(q) || q.includes(c.name.toLowerCase()));
+          if (matchedCari) document.getElementById('rec-cari').value = matchedCari.id;
+        }
+
+        const kalemler = Array.isArray(parsed.kalemler) ? parsed.kalemler : [];
+        if (kalemler.length > 0) {
+          document.getElementById('rec-rows').innerHTML = '';
+          kalemler.forEach(k => {
+            const nameQ = (k.urun_adi || '').trim().toLowerCase();
+            const matchedProd = (comp.products || []).find(p =>
+              p.name.toLowerCase() === nameQ ||
+              p.name.toLowerCase().includes(nameQ) ||
+              nameQ.includes(p.name.toLowerCase()) ||
+              p.code.toLowerCase() === nameQ
+            );
+            addReceiptRow(false, {
+              productId: matchedProd ? matchedProd.id : '',
+              unmatchedName: matchedProd ? '' : (k.urun_adi || 'Bilinmeyen Ürün'),
+              qty: Number(k.miktar) || 1,
+              unit: ['Adet','Koli','Paket','Kg','Metre','Takım'].includes(k.birim) ? k.birim : 'Adet',
+              price: Number(k.birim_fiyat) || 0
+            });
+          });
+        }
+
+        recalcReceipt();
+        toast('Fiş yapay zeka ile okundu! Kontrol edip kaydedebilirsiniz.');
+      } catch (err) {
+        console.error(err);
+        toast('Fiş okunamadı. API anahtarınızı veya görseli kontrol edin.', 'error');
+      } finally {
+        label.innerHTML = origText;
       }
     }
 
@@ -2235,6 +2422,140 @@
       copyText(lines.join('\n'), 'WhatsApp ekstre özeti kopyalandı!');
     }
 
+    // ================= 4B. ÜRÜNLER & STOK SEKMESİ =================
+    function renderUrunler(root) {
+      const comp = getCompany();
+      const m = computeCompanyMetrics(comp);
+      const list = (comp.products || []).filter(p => {
+        if (!prodFilter.search) return true;
+        const q = prodFilter.search.toLowerCase();
+        return `${p.code} ${p.name}`.toLowerCase().includes(q);
+      });
+
+      root.innerHTML = `
+        <div class="filter-bar">
+          <div class="filter-group">
+            <input type="text" class="text-input" style="width:260px;" placeholder="Ürün kodu veya adı ile ara..." value="${esc(prodFilter.search)}" oninput="prodFilter.search=this.value; renderView();" />
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Yeni Ürün Ekle</button>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            ${list.length === 0 ? `<div class="card-pad text-muted" style="text-align:center;">Henüz ürün eklenmemiş. İlk ürününüzü ekleyerek stok takibine başlayın.</div>` : `
+              <table>
+                <thead>
+                  <tr><th>Ürün Kodu</th><th>Ürün Adı</th><th>Birim</th><th class="num">Alış Fiyatı</th><th class="num">Satış Fiyatı</th><th class="num">Güncel Stok</th><th class="num">İşlem</th></tr>
+                </thead>
+                <tbody>
+                  ${list.map(p => {
+                    const st = m.productStockMap[p.id] ?? 0;
+                    const stBadge = st < 0 ? 'badge-red' : st <= 5 ? 'badge-amber' : 'badge-green';
+                    return `
+                      <tr>
+                        <td><span class="badge badge-blue">${esc(p.code)}</span></td>
+                        <td><strong>${esc(p.name)}</strong></td>
+                        <td class="text-muted">${esc(p.unit)}</td>
+                        <td class="num text-muted">${fmtTL(p.buyPrice)}</td>
+                        <td class="num">${fmtTL(p.sellPrice)}</td>
+                        <td class="num"><span class="badge ${stBadge}">${st} ${esc(p.unit)}</span></td>
+                        <td class="num">
+                          <button class="btn btn-sm" onclick="openProductModal('${p.id}')">Düzenle</button>
+                          <button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Sil</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function openProductModal(prodId = null, prefill = null) {
+      const comp = getCompany();
+      if (!comp) { toast('Önce bir firma eklemelisiniz.', 'error'); openCompanyModal(); return; }
+      document.getElementById('prod-id').value = prodId || '';
+
+      if (prodId) {
+        const p = (comp.products || []).find(x => x.id === prodId);
+        if (!p) return;
+        document.getElementById('prod-modal-title').textContent = 'Ürünü Düzenle';
+        document.getElementById('prod-code').value = p.code;
+        document.getElementById('prod-name').value = p.name;
+        document.getElementById('prod-unit').value = p.unit || 'Adet';
+        document.getElementById('prod-buy').value = p.buyPrice || '';
+        document.getElementById('prod-sell').value = p.sellPrice || '';
+      } else {
+        const nextNum = String((comp.productSeq || (comp.products || []).length) + 1).padStart(3, '0');
+        document.getElementById('prod-modal-title').textContent = 'Yeni Ürün Ekle';
+        document.getElementById('prod-code').value = `URN-${nextNum}`;
+        document.getElementById('prod-name').value = prefill ? (prefill.name || '') : '';
+        document.getElementById('prod-unit').value = prefill ? (prefill.unit || 'Adet') : 'Adet';
+        document.getElementById('prod-buy').value = prefill && prefill.buyPrice ? prefill.buyPrice : '';
+        document.getElementById('prod-sell').value = prefill && prefill.sellPrice ? prefill.sellPrice : '';
+      }
+      openModal('modal-product');
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const comp = getCompany();
+      if (!Array.isArray(comp.products)) comp.products = [];
+
+      const id = document.getElementById('prod-id').value;
+      const code = document.getElementById('prod-code').value.trim().toUpperCase();
+      const name = document.getElementById('prod-name').value.trim();
+      const unit = document.getElementById('prod-unit').value;
+      const buyPrice = parseFloat(document.getElementById('prod-buy').value) || 0;
+      const sellPrice = parseFloat(document.getElementById('prod-sell').value) || 0;
+
+      const duplicate = comp.products.find(p => p.code.toUpperCase() === code && p.id !== id);
+      if (duplicate) {
+        toast(`"${code}" ürün kodu bu firmada zaten kullanılıyor!`, 'error');
+        return;
+      }
+
+      let savedId = id;
+      if (id) {
+        const idx = comp.products.findIndex(p => p.id === id);
+        if (idx !== -1) comp.products[idx] = { id, code, name, unit, buyPrice, sellPrice };
+        toast('Ürün güncellendi.');
+      } else {
+        savedId = uid();
+        comp.products.push({ id: savedId, code, name, unit, buyPrice, sellPrice });
+        comp.productSeq = (comp.productSeq || comp.products.length) + 1;
+        toast(`"${name}" (${code}) eklendi.`);
+      }
+
+      saveState();
+      closeModal('modal-product');
+
+      if (document.getElementById('modal-receipt').classList.contains('open')) {
+        refreshAllReceiptProductSelects();
+        if (pendingQuickProductRow) {
+          const sel = pendingQuickProductRow.querySelector('.r-prod');
+          sel.value = savedId;
+          onRowProductChange(sel);
+          pendingQuickProductRow = null;
+        }
+      } else {
+        renderView();
+      }
+    }
+
+    function deleteProduct(prodId) {
+      askConfirm('Ürünü Sil', 'Bu ürün katalogdan silinecektir (geçmiş fiş kayıtları korunur). Emin misiniz?', () => {
+        const comp = getCompany();
+        comp.products = (comp.products || []).filter(p => p.id !== prodId);
+        saveState();
+        renderView();
+        toast('Ürün silindi.', 'info');
+      });
+    }
+
     // ================= 5. SEÇİLEBİLİR RAPORLAR =================
     function getReportData(comp) {
       const recs = comp.receipts.filter(r => {
@@ -2245,6 +2566,8 @@
       const m = computeCompanyMetrics(comp);
       const cariNames = {};
       comp.caris.forEach(c => cariNames[c.id] = c.name);
+      const prodById = {};
+      (comp.products || []).forEach(p => prodById[p.id] = p);
 
       if (reportState.active === 'top_purchased_products' || reportState.active === 'top_sold_products') {
         const targetType = reportState.active === 'top_purchased_products' ? 'alis' : 'satis';
@@ -2252,8 +2575,17 @@
         let grand = 0;
         recs.filter(r => r.type === targetType).forEach(r => {
           r.items.forEach(it => {
-            const key = `${it.name.trim().toLowerCase()}__${it.unit}`;
-            if (!map[key]) map[key] = { name: it.name.trim(), unit: it.unit, qty: 0, total: 0 };
+            const prod = it.productId ? prodById[it.productId] : null;
+            const key = prod ? prod.id : `${it.name.trim().toLowerCase()}__${it.unit}`;
+            if (!map[key]) {
+              map[key] = {
+                code: prod ? prod.code : (it.code || '-'),
+                name: prod ? prod.name : it.name.trim(),
+                unit: it.unit,
+                qty: 0,
+                total: 0
+              };
+            }
             map[key].qty += Number(it.qty) || 0;
             map[key].total += Number(it.total) || 0;
             grand += Number(it.total) || 0;
@@ -2262,6 +2594,273 @@
         const rows = Object.values(map).sort((a,b) => b.total - a.total);
         return { grand, rows };
       }
+
+      if (reportState.active === 'top_customers' || reportState.active === 'top_suppliers') {
+        const targetType = reportState.active === 'top_customers' ? 'satis' : 'alis';
+        const map = {};
+        let grand = 0;
+        recs.filter(r => r.type === targetType).forEach(r => {
+          const amt = Number(r.grandTotal) || 0;
+          grand += amt;
+          if (!map[r.cariId]) {
+            map[r.cariId] = {
+              name: cariNames[r.cariId] || '-',
+              count: 0,
+              total: 0,
+              balance: m.cariMap[r.cariId] ? m.cariMap[r.cariId].balance : 0
+            };
+          }
+          map[r.cariId].count++;
+          map[r.cariId].total += amt;
+        });
+        const rows = Object.values(map).sort((a,b) => b.total - a.total);
+        return { grand, rows };
+      }
+
+      if (reportState.active === 'stock_report') {
+        const rows = (comp.products || []).map(p => ({
+          code: p.code,
+          name: p.name,
+          unit: p.unit,
+          stock: m.productStockMap[p.id] ?? 0,
+          buyPrice: p.buyPrice || 0,
+          sellPrice: p.sellPrice || 0
+        })).sort((a,b) => a.stock - b.stock);
+        return { grand: rows.filter(r => r.stock <= 5).length, rows };
+      }
+
+      // Genel Cari Mizan
+      const rows = Object.values(m.cariMap);
+      return { grand: m.totalReceivable - m.totalPayable, rows };
+    }
+
+    function renderRaporlar(root) {
+      const comp = getCompany();
+      const tabs = [
+        { id: 'top_sold_products', title: 'En Çok Satılan Ürünler', sub: 'Satış miktar & ciro' },
+        { id: 'top_purchased_products', title: 'En Çok Alınan Ürünler', sub: 'Alış miktar & tutar' },
+        { id: 'top_customers', title: 'En Çok Satış Yapılan Müşteriler', sub: 'Müşteri ciro sıralaması' },
+        { id: 'top_suppliers', title: 'En Çok Mal Alınan Tedarikçiler', sub: 'Tedarikçi alım sıralaması' },
+        { id: 'mizan', title: 'Genel Cari Mizan', sub: 'Tüm alacak & borç özeti' },
+        { id: 'stock_report', title: 'Stok Durum & Kritik Stok', sub: 'Kalan stoklar (≤ 5 kritik)' }
+      ];
+
+      const { grand, rows } = getReportData(comp);
+      let tableHtml = '';
+
+      if (rows.length === 0) {
+        tableHtml = `<div class="card-pad text-muted" style="text-align:center;">Seçili rapor için veri bulunmuyor.</div>`;
+      } else if (reportState.active === 'top_purchased_products' || reportState.active === 'top_sold_products') {
+        const isBuy = reportState.active === 'top_purchased_products';
+        tableHtml = `
+          <table>
+            <thead><tr><th>#</th><th>Ürün</th><th class="num">Toplam Miktar</th><th class="num">${isBuy ? 'Toplam Harcama' : 'Toplam Ciro'}</th><th class="num">Pay (%)</th></tr></thead>
+            <tbody>
+              ${rows.map((r, i) => {
+                const pct = grand > 0 ? ((r.total / grand) * 100).toFixed(1) : '0.0';
+                return `
+                  <tr>
+                    <td class="text-muted">${i + 1}</td>
+                    <td><strong>${esc(r.name)}</strong> <span class="text-muted" style="font-size:11px;">(${esc(r.code)})</span><div class="bar-track" style="max-width:220px;"><div class="bar-fill" style="width:${pct}%; background:${isBuy ? 'var(--red)' : 'var(--green)'};"></div></div></td>
+                    <td class="num">${r.qty} ${esc(r.unit)}</td>
+                    <td class="num ${isBuy ? 'text-red' : 'text-green'}"><strong>${fmtTL(r.total)}</strong></td>
+                    <td class="num text-muted">%${pct}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      } else if (reportState.active === 'top_customers' || reportState.active === 'top_suppliers') {
+        const isCus = reportState.active === 'top_customers';
+        tableHtml = `
+          <table>
+            <thead><tr><th>#</th><th>${isCus ? 'Müşteri' : 'Tedarikçi'}</th><th class="num">Fiş Adedi</th><th class="num">${isCus ? 'Toplam Satış' : 'Toplam Alım'}</th><th class="num">Pay (%)</th><th class="num">Güncel Bakiye</th></tr></thead>
+            <tbody>
+              ${rows.map((r, i) => {
+                const pct = grand > 0 ? ((r.total / grand) * 100).toFixed(1) : '0.0';
+                return `
+                  <tr>
+                    <td class="text-muted">${i + 1}</td>
+                    <td><strong>${esc(r.name)}</strong><div class="bar-track" style="max-width:200px;"><div class="bar-fill" style="width:${pct}%; background:${isCus ? 'var(--green)' : 'var(--red)'};"></div></div></td>
+                    <td class="num">${r.count}</td>
+                    <td class="num ${isCus ? 'text-green' : 'text-red'}"><strong>${fmtTL(r.total)}</strong></td>
+                    <td class="num text-muted">%${pct}</td>
+                    <td class="num">${fmtTL(Math.abs(r.balance))} ${r.balance > 0.005 ? '<small class="text-green">(A)</small>' : r.balance < -0.005 ? '<small class="text-red">(B)</small>' : ''}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      } else if (reportState.active === 'stock_report') {
+        tableHtml = `
+          <table>
+            <thead><tr><th>Kod</th><th>Ürün Adı</th><th class="num">Alış Fiyatı</th><th class="num">Satış Fiyatı</th><th class="num">Güncel Stok</th><th>Durum</th></tr></thead>
+            <tbody>
+              ${rows.map(r => {
+                const badge = r.stock < 0 ? '<span class="badge badge-red">Eksi Stok</span>' : r.stock <= 5 ? '<span class="badge badge-amber">Kritik Stok</span>' : '<span class="badge badge-green">Yeterli</span>';
+                return `
+                  <tr>
+                    <td><span class="badge badge-blue">${esc(r.code)}</span></td>
+                    <td><strong>${esc(r.name)}</strong></td>
+                    <td class="num text-muted">${fmtTL(r.buyPrice)}</td>
+                    <td class="num">${fmtTL(r.sellPrice)}</td>
+                    <td class="num"><strong>${r.stock} ${esc(r.unit)}</strong></td>
+                    <td>${badge}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      } else {
+        tableHtml = `
+          <table>
+            <thead><tr><th>Cari Ünvanı</th><th>Tip</th><th class="num">Toplam Alış</th><th class="num">Toplam Satış</th><th class="num">Net Bakiye</th></tr></thead>
+            <tbody>
+              ${rows.map(s => `
+                <tr>
+                  <td><strong>${esc(s.cari.name)}</strong></td>
+                  <td><span class="badge badge-gray">${s.cari.type === 'musteri' ? 'Müşteri' : s.cari.type === 'tedarikci' ? 'Tedarikçi' : 'Her İkisi'}</span></td>
+                  <td class="num">${fmtTL(s.totalPurchase)}</td>
+                  <td class="num">${fmtTL(s.totalSale)}</td>
+                  <td class="num ${s.balance > 0.005 ? 'text-green' : s.balance < -0.005 ? 'text-red' : 'text-muted'}">
+                    <strong>${fmtTL(Math.abs(s.balance))} ${s.balance > 0.005 ? '(Alacak)' : s.balance < -0.005 ? '(Borç)' : ''}</strong>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      root.innerHTML = `
+        <div class="report-tabs">
+          ${tabs.map(t => `
+            <button class="report-tab ${reportState.active === t.id ? 'active' : ''}" onclick="reportState.active='${t.id}'; renderView();">
+              <strong>${t.title}</strong>
+              <span>${t.sub}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <input type="date" class="text-input" style="width:150px;" value="${reportState.start}" onchange="reportState.start=this.value; renderView();" />
+            <span class="text-muted">—</span>
+            <input type="date" class="text-input" style="width:150px;" value="${reportState.end}" onchange="reportState.end=this.value; renderView();" />
+            <button class="btn btn-sm" onclick="reportState.start=''; reportState.end=''; renderView();">Tarihi Sıfırla</button>
+          </div>
+          <button class="btn btn-green btn-sm" onclick="exportActiveReportCSV()">Excel (CSV) İndir</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">${tabs.find(t => t.id === reportState.active).title}</div>
+            ${reportState.active === 'stock_report'
+              ? `<span class="badge badge-amber">Kritik / Eksi Ürün: ${grand}</span>`
+              : reportState.active !== 'mizan'
+              ? `<span class="badge badge-blue">Toplam: ${fmtTL(grand)}</span>`
+              : ''}
+          </div>
+          <div class="table-wrap">${tableHtml}</div>
+        </div>
+      `;
+    }
+
+    function exportActiveReportCSV() {
+      const comp = getCompany();
+      const { grand, rows } = getReportData(comp);
+      if (rows.length === 0) { toast('Dışa aktarılacak veri yok.', 'error'); return; }
+
+      let header = [], lines = [];
+      if (reportState.active === 'top_purchased_products' || reportState.active === 'top_sold_products') {
+        header = ['Ürün Kodu', 'Ürün Adı', 'Miktar', 'Birim', 'Toplam Tutar (TL)', 'Pay (%)'];
+        lines = rows.map(r => [r.code, r.name, r.qty, r.unit, r.total, grand > 0 ? ((r.total/grand)*100).toFixed(1) : '0']);
+      } else if (reportState.active === 'top_customers' || reportState.active === 'top_suppliers') {
+        header = ['Cari', 'Fiş Adedi', 'Toplam Tutar (TL)', 'Pay (%)', 'Güncel Bakiye (TL)'];
+        lines = rows.map(r => [r.name, r.count, r.total, grand > 0 ? ((r.total/grand)*100).toFixed(1) : '0', r.balance]);
+      } else if (reportState.active === 'stock_report') {
+        header = ['Ürün Kodu', 'Ürün Adı', 'Birim', 'Güncel Stok', 'Alış Fiyatı (TL)', 'Satış Fiyatı (TL)'];
+        lines = rows.map(r => [r.code, r.name, r.unit, r.stock, r.buyPrice, r.sellPrice]);
+      } else {
+        header = ['Cari', 'Tip', 'Toplam Alış (TL)', 'Toplam Satış (TL)', 'Net Bakiye (TL)'];
+        lines = rows.map(s => [s.cari.name, s.cari.type, s.totalPurchase, s.totalSale, s.balance]);
+      }
+
+      const csv = '\uFEFF' + [header.join(';'), ...lines.map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'))].join('\n');
+      downloadBlob(csv, `CariX_${comp.name}_${reportState.active}.csv`, 'text/csv;charset=utf-8;');
+      toast('Rapor Excel (CSV) olarak indirildi.');
+    }
+
+    // ================= 6. AYARLAR, DRIVE SENKRON & GEMINI AI =================
+    function renderAyarlar(root) {
+      root.innerHTML = `
+        <div class="grid-2">
+          <div class="card card-pad" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-title">Google Drive Otomatik Senkronizasyon</div>
+            <p class="text-muted" style="font-size:12.5px;">Google Apps Script Web App URL adresinizi girerek her işlemde arka planda otomatik Drive yedeği alabilirsiniz.</p>
+            <div class="form-group">
+              <label>Google Apps Script Web App URL</label>
+              <input type="url" id="set-drive-url" class="text-input" value="${esc(state.settings.driveUrl || '')}" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
+              <input type="checkbox" id="set-auto-sync" ${state.settings.autoSync ? 'checked' : ''} />
+              Her işlemde otomatik Drive'a yedekle
+            </label>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="saveDriveSettings()">Ayarları Kaydet</button>
+              <button class="btn btn-green btn-sm" onclick="syncToDrive(false)">Şimdi Drive'a Yedekle</button>
+              <button class="btn btn-sm" onclick="restoreFromDrive()">Drive'dan Geri Yükle</button>
+            </div>
+          </div>
+
+          <div class="card card-pad" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-title">📷 Fotoğraftan Fiş Okuma (Gemini AI)</div>
+            <p class="text-muted" style="font-size:12.5px;">Google AI Studio'dan alacağınız ücretsiz Gemini API anahtarını girin. Anahtar yalnızca kendi tarayıcınızda saklanır ve sadece "Fotoğraftan Fiş Oku" özelliğinde kullanılır.</p>
+            <div class="form-group">
+              <label>Gemini API Anahtarı</label>
+              <div style="display:flex; gap:8px;">
+                <input type="password" id="set-gemini-key" class="text-input" value="${esc(state.settings.geminiKey || '')}" placeholder="AIzaSy..." />
+                <button type="button" class="btn btn-sm" onclick="toggleGeminiKeyVis()">Göster</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveGeminiKey()">Kaydet</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-pad" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-title">Güvenlik (Şifre Değiştir) &amp; Yedekleme</div>
+            <div class="form-group">
+              <label>Yeni Giriş Şifresi / PIN (En az 4 karakter)</label>
+              <div style="display:flex; gap:8px;">
+                <input type="password" id="set-new-pass" class="text-input" placeholder="Yeni şifre girin..." />
+                <button class="btn btn-primary btn-sm" onclick="changePassword()">Şifreyi Güncelle</button>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-sm" onclick="exportJSON()">JSON Yedek İndir</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                JSON Yedek Yükle
+                <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+              </label>
+              <button class="btn btn-red btn-sm" onclick="resetAllData()">Tüm Verileri Sıfırla</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleGeminiKeyVis() {
+      const inp = document.getElementById('set-gemini-key');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function saveGeminiKey() {
+      state.settings.geminiKey = document.getElementById('set-gemini-key').value.trim();
+      saveState(true);
+      toast(state.settings.geminiKey ? 'Gemini API anahtarı kaydedildi.' : 'Gemini API anahtarı temizlendi.');
+    }
 
       if (reportState.active === 'top_customers' || reportState.active === 'top_suppliers') {
         const targetType = reportState.active === 'top_customers' ? 'satis' : 'alis';
