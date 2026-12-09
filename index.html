@@ -314,7 +314,10 @@
       <!-- SABİT HEADER -->
       <div class="shrink-0 px-5 py-3.5 border-b border-line flex flex-wrap items-center justify-between gap-2 bg-panel">
         <h3 class="text-sm font-bold text-white">Yeni Fiş Düzenle (+KDV)</h3>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openJsonImportModal()" class="inline-flex items-center gap-1.5 bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+            📋 JSON Yapıştır (İçe Aktar)
+          </button>
           <label class="cursor-pointer inline-flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
             <span id="ai-scan-label">📷 Fotoğraftan Fiş Oku (AI)</span>
             <input id="ai-receipt-file" type="file" accept="image/*" class="hidden" onchange="handleAIReceiptScan(event)" />
@@ -396,6 +399,7 @@
                 <label class="block text-[11px] text-slate-400 mb-1">KDV Oranı</label>
                 <select id="rec-kdv-rate" onchange="recalcReceipt()" class="w-full bg-panel border border-lineLight rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
                   <option value="0">%0 (KDV'siz)</option>
+                  <option value="1">%1 KDV</option>
                   <option value="10">%10 KDV</option>
                   <option value="20" selected>%20 KDV</option>
                 </select>
@@ -540,6 +544,25 @@
       <div class="px-5 py-3.5 border-t border-line bg-elevated/40 flex justify-end gap-2">
         <button onclick="closeModal('modal-confirm')" class="bg-elevated hover:bg-lineLight border border-lineLight text-slate-300 text-xs font-medium px-4 py-2 rounded-lg">Vazgeç</button>
         <button id="confirm-yes" class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: JSON YAPIŞTIR (İÇE AKTAR) -->
+  <div id="modal-json-import" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
+    <div class="w-full max-w-lg bg-panel border border-lineLight rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">📋 JSON Fiş Aktar</h3>
+        <button type="button" onclick="closeModal('modal-json-import')" class="text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-elevated">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-slate-400">Sohbetten kopyaladığınız JSON fiş kodunu aşağıya yapıştırıp <strong class="text-slate-200">Aktar ve Doldur</strong> butonuna basın. Kayıtlı olmayan cari otomatik oluşturulur.</p>
+        <textarea id="json-import-input" rows="10" placeholder='{"type":"alis","cari":"...","invoiceNo":"...","date":"2026-08-31","kdvRate":10,"discount":0,"note":"","items":[{"name":"...","qty":1,"price":100}]}'
+          class="w-full bg-elevated border border-lineLight rounded-xl p-3 text-xs font-mono text-sky-300 focus:outline-none focus:border-sky-500 resize-y"></textarea>
+      </div>
+      <div class="px-5 py-3.5 border-t border-line bg-elevated/40 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-json-import')" class="bg-elevated hover:bg-lineLight border border-lineLight text-slate-300 text-xs font-medium px-4 py-2 rounded-lg">İptal</button>
+        <button type="button" onclick="applyJsonImport()" class="bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">Aktar ve Doldur</button>
       </div>
     </div>
   </div>
@@ -1452,39 +1475,93 @@
 
         const comp = getCompany();
         if (parsed.tarih && /^\d{4}-\d{2}-\d{2}$/.test(parsed.tarih)) document.getElementById('rec-date').value = parsed.tarih;
-        if ([0, 10, 20].includes(Number(parsed.kdv_orani))) document.getElementById('rec-kdv-rate').value = String(parsed.kdv_orani);
+        if ([0, 1, 10, 20].includes(Number(parsed.kdv_orani))) document.getElementById('rec-kdv-rate').value = String(parsed.kdv_orani);
         if (parsed.iskonto > 0) document.getElementById('rec-discount').value = parsed.iskonto;
+// ... existing code ... -->
+      } finally {
+        label.textContent = orig;
+      }
+    }
 
-        if (parsed.cari_adi) {
-          const q = parsed.cari_adi.toLowerCase();
-          const matchedCari = comp.caris.find(c => c.name.toLowerCase().includes(q) || q.includes(c.name.toLowerCase()));
-          if (matchedCari) document.getElementById('rec-cari').value = matchedCari.id;
+    // ================= JSON YAPIŞTIR (İÇE AKTAR) =================
+    function openJsonImportModal() {
+      document.getElementById('json-import-input').value = '';
+      openModal('modal-json-import');
+      setTimeout(() => document.getElementById('json-import-input').focus(), 60);
+    }
+
+    function applyJsonImport() {
+      const raw = document.getElementById('json-import-input').value.trim();
+      if (!raw) { toast('Lütfen JSON kodunu yapıştırın.', 'error'); return; }
+
+      try {
+        // Markdown ```json ... ``` bloklarını temizle
+        const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        const data = JSON.parse(cleaned);
+        const comp = getCompany();
+        if (!comp) return;
+
+        // 1. Fiş Türü (alis / satis)
+        const recType = (data.type === 'alis' || data.type === 'satis') ? data.type : 'alis';
+        document.getElementById('rec-type').value = recType;
+        populateReceiptCaris();
+
+        // 2. Cari Eşleştir veya Otomatik Oluştur
+        if (data.cari && String(data.cari).trim()) {
+          const cariName = String(data.cari).trim();
+          const q = cariName.toLowerCase();
+          let matchedCari = comp.caris.find(c =>
+            c.name.toLowerCase() === q || c.name.toLowerCase().includes(q) || q.includes(c.name.toLowerCase())
+          );
+          if (!matchedCari) {
+            matchedCari = {
+              id: uid(),
+              name: cariName,
+              type: recType === 'alis' ? 'tedarikci' : 'musteri',
+              phone: '',
+              note: 'JSON aktarım ile otomatik eklendi'
+            };
+            comp.caris.push(matchedCari);
+            saveState(true);
+            populateReceiptCaris();
+            toast(`"${cariName}" yeni cari olarak eklendi.`, 'info');
+          }
+          document.getElementById('rec-cari').value = matchedCari.id;
         }
 
-        const kalemler = Array.isArray(parsed.kalemler) ? parsed.kalemler : [];
-        if (kalemler.length > 0) {
+        // 3. Fatura No, Tarih, KDV, İskonto, Not
+        if (data.invoiceNo) document.getElementById('rec-no').value = String(data.invoiceNo).trim();
+        if (data.date && /^\d{4}-\d{2}-\d{2}$/.test(String(data.date))) document.getElementById('rec-date').value = String(data.date);
+        if ([0, 1, 10, 20].includes(Number(data.kdvRate))) document.getElementById('rec-kdv-rate').value = String(Number(data.kdvRate));
+        document.getElementById('rec-discount').value = Number(data.discount) || 0;
+        if (data.note !== undefined) document.getElementById('rec-note').value = String(data.note || '');
+
+        // 4. Ürün Kalemlerini Doldur
+        const items = Array.isArray(data.items) ? data.items : [];
+        if (items.length > 0) {
           document.getElementById('rec-rows').innerHTML = '';
-          kalemler.forEach(k => {
-            const nq = (k.urun_adi || '').trim().toLowerCase();
+          items.forEach(it => {
+            const nameStr = String(it.name || 'Ürün').trim();
+            const nq = nameStr.toLowerCase();
             const matchedProd = comp.products.find(p =>
-              p.name.toLowerCase() === nq || p.name.toLowerCase().includes(nq) || nq.includes(p.name.toLowerCase()) || p.code.toLowerCase() === nq
+              p.name.toLowerCase() === nq || p.code.toLowerCase() === nq || p.name.toLowerCase().includes(nq) || nq.includes(p.name.toLowerCase())
             );
             addReceiptRow(false, {
               productId: matchedProd ? matchedProd.id : '',
-              unmatchedName: matchedProd ? '' : (k.urun_adi || 'Bilinmeyen Ürün'),
-              qty: Number(k.miktar) || 1,
-              unit: ['Adet', 'Koli', 'Paket', 'Kg', 'Metre', 'Takım'].includes(k.birim) ? k.birim : 'Adet',
-              price: Number(k.birim_fiyat) || 0
+              unmatchedName: matchedProd ? '' : nameStr,
+              qty: Number(it.qty) || 1,
+              unit: ['Adet', 'Koli', 'Paket', 'Kg', 'Metre', 'Takım'].includes(it.unit) ? it.unit : 'Adet',
+              price: Number(it.price) || 0
             });
           });
         }
+
         recalcReceipt();
-        toast('Fiş yapay zeka ile okundu! Kontrol edip kaydedebilirsiniz.');
+        closeModal('modal-json-import');
+        toast('JSON verileri fişe başarıyla aktarıldı!');
       } catch (err) {
         console.error(err);
-        toast('Fiş okunamadı. API anahtarınızı veya fotoğrafı kontrol edin.', 'error');
-      } finally {
-        label.textContent = orig;
+        toast('Geçersiz JSON formatı! Lütfen kodu eksiksiz yapıştırın.', 'error');
       }
     }
 
