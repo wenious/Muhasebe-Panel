@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tekstil Ön Muhasebe & Cari Takip Paneli v2</title>
+  <title>CariX — Ön Muhasebe &amp; Cari Takip Paneli</title>
   <style>
     /* ================= DESIGN TOKENS (DARK MATTE MINIMALIST) ================= */
     :root {
-      --bg-main: #0d0f12;
-      --bg-surface: #151921;
-      --bg-elevated: #1c222d;
-      --bg-hover: #222a37;
-      --border: #262f3f;
+      --bg-main: #0b0d11;
+      --bg-surface: #131720;
+      --bg-elevated: #1a202c;
+      --bg-hover: #222a38;
+      --border: #242d3d;
       --border-light: #334056;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
@@ -19,17 +19,18 @@
       --accent: #0ea5e9;
       --accent-hover: #0284c7;
       --accent-soft: rgba(14, 165, 233, 0.14);
-      --cyan: #06b6d4;
       --green: #10b981;
+      --green-hover: #059669;
       --green-soft: rgba(16, 185, 129, 0.14);
       --red: #f43f5e;
+      --red-hover: #e11d48;
       --red-soft: rgba(244, 63, 94, 0.14);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.14);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
       --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
@@ -46,7 +47,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-main); }
     ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 99px; }
@@ -92,18 +92,21 @@
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(14, 165, 233, 0.3);
+      background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(16,185,129,0.18));
+      border: 1px solid rgba(14, 165, 233, 0.35);
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.03em;
     }
 
-    .brand h1 { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
     .brand span { font-size: 11px; color: var(--text-muted); display: block; }
 
     .company-box {
@@ -172,8 +175,6 @@
     .sidebar-footer {
       padding: 12px 16px;
       border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--text-dim);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -190,7 +191,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(13, 15, 18, 0.88);
+      background: rgba(11, 13, 17, 0.9);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 24px;
@@ -264,11 +265,16 @@
     .btn:hover { background: var(--bg-hover); border-color: var(--border-light); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn-green { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--green); }
-    .btn-green:hover { background: rgba(16, 185, 129, 0.22); }
-    .btn-red { background: var(--red-soft); border-color: rgba(244, 63, 94, 0.35); color: var(--red); }
-    .btn-red:hover { background: rgba(244, 63, 94, 0.22); }
+    .btn-green { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--green); font-weight: 600; }
+    .btn-green:hover { background: rgba(16, 185, 129, 0.24); }
+    .btn-green-solid { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+    .btn-green-solid:hover { background: var(--green-hover); }
+    .btn-red { background: var(--red-soft); border-color: rgba(244, 63, 94, 0.35); color: var(--red); font-weight: 600; }
+    .btn-red:hover { background: rgba(244, 63, 94, 0.24); }
+    .btn-red-solid { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+    .btn-red-solid:hover { background: var(--red-hover); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-lg { padding: 11px 20px; font-size: 14px; }
     .btn-icon { padding: 6px; border-radius: 7px; }
     .w-full { width: 100%; }
 
@@ -289,11 +295,7 @@
     .badge-gray { background: var(--bg-elevated); color: var(--text-muted); border-color: var(--border); }
 
     /* ================= CARDS & GRIDS ================= */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 
@@ -330,6 +332,33 @@
     .text-amber { color: var(--amber); }
     .text-muted { color: var(--text-muted); }
 
+    /* ================= REPORT SELECTOR TABS ================= */
+    .report-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .report-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .report-tab:hover { border-color: var(--border-light); background: var(--bg-elevated); }
+    .report-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .report-tab strong { font-size: 12.5px; color: var(--text-main); }
+    .report-tab.active strong { color: var(--accent); }
+    .report-tab span { font-size: 11px; color: var(--text-dim); }
+
     /* ================= TABLES ================= */
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -339,7 +368,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-dim);
-      background: rgba(28, 34, 45, 0.55);
+      background: rgba(26, 32, 44, 0.65);
       padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
@@ -366,25 +395,25 @@
     .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
 
-    /* ================= PROGRESS BARS (REPORTS) ================= */
+    /* ================= PROGRESS BARS ================= */
     .bar-track { width: 100%; height: 7px; background: var(--bg-main); border-radius: 99px; overflow: hidden; margin-top: 6px; }
     .bar-fill { height: 100%; border-radius: 99px; }
 
-    /* ================= MODALS ================= */
+    /* ================= MODALS (CRITICAL FLEX SCROLL FIX) ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(3px);
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(4px);
       z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
 
@@ -393,15 +422,23 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 560px;
-      max-height: 92vh;
+      max-width: 540px;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
     .modal-lg { max-width: 860px; }
-    .modal-xl { max-width: 960px; }
+    .modal-xl { max-width: 980px; }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
 
     .modal-header {
       padding: 15px 20px;
@@ -409,24 +446,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-shrink: 0;
+      background: var(--bg-surface);
     }
     .modal-header h3 { font-size: 15px; font-weight: 700; }
-    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+
+    .modal-sticky-sub {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(26, 32, 44, 0.5);
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 20px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .modal-footer {
       padding: 14px 20px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
     }
+
+    .footer-summary {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .footer-summary div span { color: var(--text-muted); margin-right: 4px; }
 
     /* ================= RECEIPT PAPER (WHITE PRINT VIEW) ================= */
     .receipt-paper {
       background: #ffffff;
       color: #0f172a;
       border-radius: 10px;
-      padding: 28px;
+      padding: 26px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.35);
     }
     .receipt-paper table { color: #0f172a; margin: 14px 0; }
@@ -453,7 +521,7 @@
     .receipt-totals {
       margin-left: auto;
       width: 100%;
-      max-width: 310px;
+      max-width: 320px;
       font-size: 13px;
     }
     .receipt-totals-row {
@@ -483,25 +551,51 @@
     .mutabakat-box div span { display: block; font-size: 11px; color: #475569; }
     .mutabakat-box div strong { font-size: 14px; color: #0f172a; }
 
-    /* ================= PIN LOCK OVERLAY ================= */
-    #pin-overlay {
+    /* ================= FULLSCREEN AUTH / PIN OVERLAY ================= */
+    #auth-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: var(--bg-main);
+      background: radial-gradient(circle at top, #161d2b 0%, #0b0d11 70%);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
-    #pin-overlay.open { display: flex; }
+    #auth-overlay.open { display: flex; }
+
+    .auth-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    /* ================= ONBOARDING EMPTY STATE ================= */
+    .onboarding-card {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      max-width: 560px;
+      margin: 40px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
 
     /* ================= TOAST ================= */
     #toast-wrap {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      z-index: 90;
+      z-index: 110;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -517,9 +611,6 @@
       font-size: 12.5px;
       font-weight: 500;
       box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
     .toast.success { border-left: 3px solid var(--green); }
     .toast.error { border-left: 3px solid var(--red); }
@@ -537,6 +628,7 @@
 
     @media (max-width: 1100px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .report-tabs { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 860px) {
       .sidebar {
@@ -548,14 +640,13 @@
       .sidebar.open { transform: translateX(0); }
       .sidebar-backdrop.open { display: block; }
       .mobile-menu-btn { display: inline-flex; }
-      .grid-2, .grid-3, .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .form-grid, .form-grid-3, .form-grid-4 { grid-template-columns: 1fr; }
       .topbar { padding: 10px 14px; }
       .content { padding: 14px; }
       .hide-sm { display: none !important; }
       .mutabakat-box { grid-template-columns: 1fr; }
     }
 
-    /* ================= PRINT CSS (SADECE FİŞ / EKSTRE) ================= */
     @media print {
       body * { visibility: hidden !important; }
       #print-zone, #print-zone * { visibility: visible !important; }
@@ -567,7 +658,6 @@
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
-        box-shadow: none !important;
       }
       .no-print { display: none !important; }
     }
@@ -575,17 +665,16 @@
 </head>
 <body>
 
-  <!-- PIN KİLİT EKRANI -->
-  <div id="pin-overlay">
-    <div class="card card-pad" style="max-width:340px; width:100%; text-align:center;">
-      <div class="brand-icon" style="margin:0 auto 12px auto;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      </div>
-      <h2 style="font-size:16px; margin-bottom:4px;">Panel Kilitli</h2>
-      <p class="text-muted" style="font-size:12px; margin-bottom:16px;">Devam etmek için giriş PIN kodunuzu girin.</p>
-      <form onsubmit="unlockApp(event)" style="display:flex; flex-direction:column; gap:10px;">
-        <input type="password" id="pin-input" class="text-input" placeholder="PIN Kodu" style="text-align:center; font-size:16px; letter-spacing:4px;" required />
-        <button type="submit" class="btn btn-primary w-full">Giriş Yap</button>
+  <!-- ================= ZORUNLU ŞİFRE / PIN EKRANI ================= -->
+  <div id="auth-overlay">
+    <div class="auth-card">
+      <div class="brand-icon" style="width:48px; height:48px; font-size:20px; margin:0 auto 14px auto;">CX</div>
+      <h2 id="auth-title" style="font-size:19px; font-weight:800; margin-bottom:6px;">CariX Giriş</h2>
+      <p id="auth-desc" class="text-muted" style="font-size:12.5px; margin-bottom:20px;">Devam etmek için şifrenizi girin.</p>
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="password" id="auth-pass" class="text-input" placeholder="Şifre veya 4-6 Haneli PIN" minlength="4" required style="text-align:center; font-size:15px; letter-spacing:2px; padding:11px;" />
+        <input type="password" id="auth-pass-confirm" class="text-input" placeholder="Şifreyi Tekrar Girin" minlength="4" style="display:none; text-align:center; font-size:15px; letter-spacing:2px; padding:11px;" />
+        <button type="submit" id="auth-btn" class="btn btn-primary btn-lg w-full">Giriş Yap</button>
       </form>
     </div>
   </div>
@@ -593,30 +682,31 @@
   <!-- MOBİL SIDEBAR ARKA PLANI -->
   <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
 
-  <!-- SOL MENÜ (SIDEBAR) -->
+  <!-- ================= SOL MENÜ (SIDEBAR) ================= -->
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
       <div class="brand">
-        <div class="brand-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        </div>
+        <div class="brand-icon">CX</div>
         <div>
-          <h1>TekstilCari v2</h1>
-          <span>Ön Muhasebe &amp; Fiş</span>
+          <h1>CariX</h1>
+          <span>Ön Muhasebe &amp; Cari</span>
         </div>
       </div>
-      <button class="btn btn-icon mobile-menu-btn" onclick="toggleSidebar(false)" aria-label="Kapat">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+      <button class="btn btn-icon mobile-menu-btn" onclick="toggleSidebar(false)" aria-label="Kapat">✕</button>
     </div>
 
     <!-- Aktif Firma Seçici -->
     <div class="company-box">
-      <span class="label-xs">Aktif Müşteri Firması</span>
+      <span class="label-xs">Aktif Firma</span>
       <select id="company-switcher" class="select-input" onchange="switchCompany(this.value)"></select>
-      <button class="btn btn-sm w-full" style="margin-top:8px; color:var(--accent); border-color:rgba(14,165,233,0.3); background:var(--accent-soft);" onclick="openCompanyModal()">
-        + Yeni Firma Ekle
-      </button>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <button class="btn btn-sm" style="flex:1; color:var(--accent); border-color:rgba(14,165,233,0.3); background:var(--accent-soft);" onclick="openCompanyModal()">
+          + Yeni Firma
+        </button>
+        <button id="btn-edit-comp" class="btn btn-sm btn-icon" title="Firmayı Düzenle / Sil" onclick="openCompanyModal(state.activeCompanyId)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+      </div>
     </div>
 
     <!-- Navigasyon -->
@@ -639,23 +729,23 @@
       </button>
       <button class="nav-item" data-nav="raporlar" onclick="navigate('raporlar')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Raporlar &amp; Mizan
+        Raporlar
       </button>
       <button class="nav-item" data-nav="ayarlar" onclick="navigate('ayarlar')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         Ayarlar &amp; Drive Senkron
       </button>
     </nav>
 
     <div class="sidebar-footer">
-      <div style="display:flex; justify-content:space-between;">
-        <span>Veriler otomatik kaydedilir</span>
-        <span class="text-green">● Aktif</span>
-      </div>
+      <button class="btn btn-sm w-full" onclick="lockApp()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Paneli Kilitle
+      </button>
     </div>
   </aside>
 
-  <!-- ANA İÇERİK -->
+  <!-- ================= ANA İÇERİK ================= -->
   <div class="main-wrap">
     <header class="topbar">
       <div class="topbar-left">
@@ -664,16 +754,17 @@
         </button>
         <div>
           <div class="topbar-title" id="page-title">Özet Paneli</div>
-          <div class="topbar-sub" id="page-sub">Aktif firmanın anlık finansal özeti</div>
+          <div class="topbar-sub" id="page-sub">CariX Ön Muhasebe Sistemi</div>
         </div>
       </div>
 
-      <div class="topbar-actions">
+      <div class="topbar-actions" id="topbar-actions">
         <div id="sync-status" class="sync-pill hide-sm" title="Google Drive Senkronizasyon Durumu">
           <span class="sync-dot"></span>
           <span id="sync-status-text">Lokal Mod</span>
         </div>
-        <button class="btn btn-green btn-sm hide-sm" onclick="openPaymentModal()">+ Tahsilat / Ödeme</button>
+        <button class="btn btn-green btn-sm hide-sm" onclick="openPaymentModal('al')">+ Ödeme Al</button>
+        <button class="btn btn-red btn-sm hide-sm" onclick="openPaymentModal('yap')">− Ödeme Yap</button>
         <button class="btn btn-primary btn-sm" onclick="openReceiptModal()">+ Yeni Fiş Kes</button>
       </div>
     </header>
@@ -683,27 +774,31 @@
 
   <!-- ================= MODALLAR ================= -->
 
-  <!-- 1. Yeni Firma Modalı -->
+  <!-- 1. Firma Ekle / Düzenle Modalı -->
   <div id="modal-company" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3>Yeni Müşteri Firması Ekle</h3>
+        <h3 id="comp-modal-title">Yeni Firma Ekle</h3>
         <button class="btn btn-icon" onclick="closeModal('modal-company')">✕</button>
       </div>
-      <form onsubmit="saveCompany(event)">
+      <form class="modal-form" onsubmit="saveCompany(event)">
+        <input type="hidden" id="comp-id" />
         <div class="modal-body">
           <div class="form-group">
-            <label>Firma / Grup Adı *</label>
-            <input type="text" id="comp-name" class="text-input" required placeholder="Örn: Özkan Tekstil San. Tic." />
+            <label>Firma Adı *</label>
+            <input type="text" id="comp-name" class="text-input" required placeholder="Örn: Yıldız Ticaret Ltd. Şti." />
           </div>
           <div class="form-group">
-            <label>Sektör / Not</label>
-            <input type="text" id="comp-sector" class="text-input" placeholder="Örn: Örme Kumaş & Toptan Satış" />
+            <label>Açıklama / Sektör (Opsiyonel)</label>
+            <input type="text" id="comp-sector" class="text-input" placeholder="Örn: Toptan Ürün & Dağıtım" />
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn" onclick="closeModal('modal-company')">İptal</button>
-          <button type="submit" class="btn btn-primary">Firmayı Oluştur</button>
+          <button type="button" id="btn-delete-comp" class="btn btn-red btn-sm" style="display:none;" onclick="deleteActiveCompany()">Firmayı Sil</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn" onclick="closeModal('modal-company')">İptal</button>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+          </div>
         </div>
       </form>
     </div>
@@ -716,12 +811,12 @@
         <h3 id="cari-modal-title">Yeni Cari Ekle</h3>
         <button class="btn btn-icon" onclick="closeModal('modal-cari')">✕</button>
       </div>
-      <form onsubmit="saveCari(event)">
+      <form class="modal-form" onsubmit="saveCari(event)">
         <input type="hidden" id="cari-id" />
         <div class="modal-body">
           <div class="form-group">
             <label>Cari Ünvanı *</label>
-            <input type="text" id="cari-name" class="text-input" required placeholder="Örn: Metais Kumaş San. Tic." />
+            <input type="text" id="cari-name" class="text-input" required placeholder="Örn: Anadolu Toptan A.Ş." />
           </div>
           <div class="form-grid">
             <div class="form-group">
@@ -739,27 +834,30 @@
           </div>
           <div class="form-group">
             <label>Not / Vade Bilgisi</label>
-            <input type="text" id="cari-note" class="text-input" placeholder="Örn: 30 gün açık hesap" />
+            <input type="text" id="cari-note" class="text-input" placeholder="Örn: 30 gün vadeli çalışılır" />
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn" onclick="closeModal('modal-cari')">İptal</button>
-          <button type="submit" class="btn btn-primary">Kaydet</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn" onclick="closeModal('modal-cari')">İptal</button>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 3. Çok Kalemli Fiş Kesme Modalı -->
+  <!-- 3. ÇOK KALEMLİ FİŞ MODALI (SABİT ÜST/ALT BAR + KAYDIRILABİLİR GÖVDE) -->
   <div id="modal-receipt" class="modal-backdrop">
     <div class="modal modal-xl">
       <div class="modal-header">
-        <h3>Yeni Fiş Düzenle (+KDV &amp; Otomatik Cari İşleme)</h3>
+        <h3>Yeni Fiş Düzenle</h3>
         <button class="btn btn-icon" onclick="closeModal('modal-receipt')">✕</button>
       </div>
-      <form onsubmit="saveReceipt(event)">
-        <div class="modal-body">
-          <div class="form-grid-3">
+      <form class="modal-form" onsubmit="saveReceipt(event)">
+        <!-- SABİT ÜST BİLGİLER -->
+        <div class="modal-sticky-sub">
+          <div class="form-grid-4">
             <div class="form-group">
               <label>Fiş Türü *</label>
               <select id="rec-type" class="select-input" onchange="populateReceiptCaris()">
@@ -769,42 +867,37 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Fiş No *</label>
-              <input type="text" id="rec-no" class="text-input" required />
+              <label>Cari Seçimi *</label>
+              <select id="rec-cari" class="select-input" required></select>
             </div>
             <div class="form-group">
               <label>Tarih *</label>
               <input type="date" id="rec-date" class="text-input" required />
             </div>
-          </div>
-
-          <div class="form-grid">
             <div class="form-group">
-              <label>Cari Seçimi *</label>
-              <select id="rec-cari" class="select-input" required></select>
-            </div>
-            <div class="form-group">
-              <label>Vade / Fiş Notu</label>
-              <input type="text" id="rec-note" class="text-input" placeholder="Örn: 30 gün vade / Mallar eksiksiz teslim edildi" />
+              <label>Fiş No *</label>
+              <input type="text" id="rec-no" class="text-input" required />
             </div>
           </div>
+        </div>
 
-          <!-- Dinamik Satırlar -->
+        <!-- KAYDIRILABİLİR GÖVDE -->
+        <div class="modal-body" id="rec-scroll-body">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span class="label-xs" style="margin:0;">Fiş Kalemleri (Ürün / Kumaş Satırları)</span>
-              <button type="button" class="btn btn-sm" onclick="addReceiptRow()">+ Satır Ekle</button>
+              <span class="label-xs" style="margin:0;">Ürün Satırları</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="addReceiptRow(true)">+ Satır Ekle</button>
             </div>
             <div class="table-wrap" style="border:1px solid var(--border); border-radius:8px;">
               <table>
                 <thead>
                   <tr>
-                    <th style="min-width:200px;">Ürün / Kumaş Cinsi</th>
-                    <th style="width:95px;">Miktar</th>
-                    <th style="width:100px;">Birim</th>
-                    <th style="width:120px;">Birim Fiyat (₺)</th>
-                    <th style="width:120px;" class="num">Tutar</th>
-                    <th style="width:42px;"></th>
+                    <th style="min-width:210px;">Ürün Adı</th>
+                    <th style="width:90px;">Miktar</th>
+                    <th style="width:105px;">Birim</th>
+                    <th style="width:125px;">Birim Fiyat (₺)</th>
+                    <th style="width:120px;" class="num">Satır Toplamı</th>
+                    <th style="width:44px;"></th>
                   </tr>
                 </thead>
                 <tbody id="rec-rows"></tbody>
@@ -812,12 +905,33 @@
             </div>
           </div>
 
-          <!-- Alt Hesaplama & Peşinat -->
           <div class="grid-2" style="align-items:start;">
+            <!-- İskonto, KDV & Not -->
+            <div class="card card-pad" style="background:var(--bg-elevated); display:flex; flex-direction:column; gap:12px;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>İskonto (₺)</label>
+                  <input type="number" step="any" min="0" id="rec-discount" class="text-input" value="0" oninput="recalcReceipt()" />
+                </div>
+                <div class="form-group">
+                  <label>KDV Oranı</label>
+                  <select id="rec-kdv-rate" class="select-input" onchange="recalcReceipt()">
+                    <option value="0">%0 (KDV'siz)</option>
+                    <option value="10">%10 KDV</option>
+                    <option value="20" selected>%20 KDV</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Fiş Notu / Vade</label>
+                <input type="text" id="rec-note" class="text-input" placeholder="Örn: 30 gün vade / Ürünler teslim edildi" />
+              </div>
+            </div>
+
             <!-- Opsiyonel Peşinat -->
-            <div class="card card-pad" style="background:var(--bg-elevated);">
-              <span class="label-xs">Peşinat / Anlık Ödeme (Opsiyonel)</span>
-              <p class="text-muted" style="font-size:11.5px; margin-bottom:10px;">Tutar girilirse hem fiş hem ödeme tek tıkla cariye ve kasaya işlenir.</p>
+            <div class="card card-pad" style="background:var(--bg-elevated); display:flex; flex-direction:column; gap:10px;">
+              <span class="label-xs" style="margin:0;">Peşinat / Anlık Ödeme (Opsiyonel)</span>
+              <p class="text-muted" style="font-size:11.5px;">Peşinat girilirse aynı anda hem cariye hem kasaya işlenir.</p>
               <div class="form-grid">
                 <div class="form-group">
                   <label>Peşinat Tutarı (₺)</label>
@@ -833,64 +947,43 @@
                 </div>
               </div>
             </div>
-
-            <!-- KDV ve Toplamlar -->
-            <div class="card card-pad" style="background:var(--bg-elevated); display:flex; flex-direction:column; gap:8px;">
-              <div style="display:flex; justify-content:space-between; font-size:13px;">
-                <span class="text-muted">Ara Toplam:</span>
-                <strong id="calc-subtotal">0,00 ₺</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px;">
-                <span class="text-muted">İskonto (₺):</span>
-                <input type="number" step="any" min="0" id="rec-discount" class="text-input" style="width:120px; padding:5px 8px; text-align:right;" value="0" oninput="recalcReceipt()" />
-              </div>
-              <div style="display:flex; justify-content:space-between; font-size:13px;">
-                <span class="text-muted">KDV Matrahı:</span>
-                <strong id="calc-matrah">0,00 ₺</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px;">
-                <span class="text-muted">KDV Oranı:</span>
-                <select id="rec-kdv-rate" class="select-input" style="width:155px; padding:5px 8px;" onchange="recalcReceipt()">
-                  <option value="0">%0 (Faturasız / KDV'siz)</option>
-                  <option value="10" selected>%10 (Tekstil KDV)</option>
-                  <option value="20">%20 (Genel KDV)</option>
-                </select>
-              </div>
-              <div style="display:flex; justify-content:space-between; font-size:13px;">
-                <span class="text-muted">+ KDV Tutarı:</span>
-                <strong id="calc-kdv">0,00 ₺</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; font-size:16px; border-top:1px solid var(--border-light); padding-top:8px; margin-top:2px;">
-                <span>Genel Toplam:</span>
-                <strong id="calc-grand" class="text-blue">0,00 ₺</strong>
-              </div>
-            </div>
           </div>
         </div>
+
+        <!-- SABİT ALT BAR (HER ZAMAN GÖRÜNÜR) -->
         <div class="modal-footer">
-          <button type="button" class="btn" onclick="closeModal('modal-receipt')">İptal</button>
-          <button type="submit" class="btn btn-primary">Fişi Kaydet &amp; Cariye İşle</button>
+          <div class="footer-summary">
+            <div><span>Ara Toplam:</span><strong id="calc-subtotal">0,00 ₺</strong></div>
+            <div><span>+ KDV:</span><strong id="calc-kdv">0,00 ₺</strong></div>
+            <div style="font-size:15px;"><span>Genel Toplam:</span><strong id="calc-grand" class="text-blue">0,00 ₺</strong></div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn" onclick="closeModal('modal-receipt')">İptal</button>
+            <button type="submit" class="btn btn-primary">Fişi Kaydet</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 4. Tahsilat / Ödeme Modalı -->
+  <!-- 4. BASİTLEŞTİRİLMİŞ ÖDEME AL / ÖDEME YAP MODALI -->
   <div id="modal-payment" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3>Yeni Tahsilat / Ödeme Kaydı</h3>
+        <h3 id="pay-modal-title">Ödeme Al</h3>
         <button class="btn btn-icon" onclick="closeModal('modal-payment')">✕</button>
       </div>
-      <form onsubmit="savePayment(event)">
+      <form class="modal-form" onsubmit="savePayment(event)">
+        <input type="hidden" id="pay-direction" />
         <div class="modal-body">
+          <div class="form-group">
+            <label id="pay-cari-label">Cari Seçimi *</label>
+            <select id="pay-cari" class="select-input" required></select>
+          </div>
           <div class="form-grid">
             <div class="form-group">
-              <label>İşlem Türü *</label>
-              <select id="pay-direction" class="select-input">
-                <option value="tahsilat">Tahsilat (Para Girişi)</option>
-                <option value="odeme">Tediye / Ödeme (Para Çıkışı)</option>
-              </select>
+              <label>Tutar (₺) *</label>
+              <input type="number" step="any" min="0.01" id="pay-amount" class="text-input" required placeholder="0.00" />
             </div>
             <div class="form-group">
               <label>Tarih *</label>
@@ -898,70 +991,63 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Cari *</label>
-            <select id="pay-cari" class="select-input" required></select>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Ödeme Yöntemi *</label>
-              <select id="pay-method" class="select-input" required>
-                <option value="Nakit Kasa">Nakit Kasa</option>
-                <option value="Banka / Havale-EFT">Banka / Havale-EFT</option>
-                <option value="Kredi Kartı / POS">Kredi Kartı / POS</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Tutar (₺) *</label>
-              <input type="number" step="any" min="0.01" id="pay-amount" class="text-input" required placeholder="0.00" />
-            </div>
+            <label>Ödeme Yöntemi *</label>
+            <select id="pay-method" class="select-input" required>
+              <option value="Nakit Kasa">Nakit Kasa</option>
+              <option value="Banka / Havale-EFT">Banka / Havale-EFT</option>
+              <option value="Kredi Kartı / POS">Kredi Kartı / POS</option>
+            </select>
           </div>
           <div class="form-group">
             <label>Açıklama</label>
-            <input type="text" id="pay-desc" class="text-input" placeholder="Örn: Ekim ayı fatura tahsilatı" />
+            <input type="text" id="pay-desc" class="text-input" placeholder="Örn: Fatura ödemesi / Nakit tahsilat" />
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn" onclick="closeModal('modal-payment')">İptal</button>
-          <button type="submit" class="btn btn-primary">Kaydet</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn" onclick="closeModal('modal-payment')">İptal</button>
+            <button type="submit" id="pay-submit-btn" class="btn btn-green-solid">Ödemeyi Kaydet</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 5. Fiş Önizleme & WhatsApp/PDF Modalı -->
+  <!-- 5. FİŞ ÖNİZLEME & WHATSAPP/PDF MODALI -->
   <div id="modal-receipt-view" class="modal-backdrop">
     <div class="modal modal-lg">
       <div class="modal-header no-print">
-        <h3>Fiş Önizleme &amp; Mutabakat Çıktısı</h3>
+        <h3>Fiş Önizleme &amp; Mutabakat</h3>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-green btn-sm" onclick="copyWhatsAppReceipt()">WhatsApp Metni Kopyala</button>
-          <button class="btn btn-primary btn-sm" onclick="printArea('receipt-print-content')">Yazdır / PDF Kaydet</button>
+          <button class="btn btn-primary btn-sm" onclick="printArea('receipt-print-content')">Yazdır / PDF</button>
           <button class="btn btn-icon" onclick="closeModal('modal-receipt-view')">✕</button>
         </div>
       </div>
-      <div class="modal-body" style="background:#0b0d11;">
+      <div class="modal-body" style="background:#080a0e;">
         <div id="receipt-print-content" class="receipt-paper"></div>
       </div>
     </div>
   </div>
 
-  <!-- 6. Detaylı Cari Ekstre Modalı -->
+  <!-- 6. DETAYLI CARİ EKSTRE MODALI -->
   <div id="modal-ekstre" class="modal-backdrop">
     <div class="modal modal-xl">
       <div class="modal-header no-print">
         <h3 id="ekstre-title">Cari Hesap Ekstresi</h3>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-primary btn-sm" onclick="printArea('ekstre-print-content')">Ekstreyi Yazdır / PDF</button>
+          <button class="btn btn-green btn-sm" onclick="copyWhatsAppEkstre()">WhatsApp Özeti Kopyala</button>
+          <button class="btn btn-primary btn-sm" onclick="printArea('ekstre-print-content')">Yazdır / PDF</button>
           <button class="btn btn-icon" onclick="closeModal('modal-ekstre')">✕</button>
         </div>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" style="background:#080a0e;">
         <div id="ekstre-print-content"></div>
       </div>
     </div>
   </div>
 
-  <!-- 7. Özel Onay Modalı (confirm() yerine) -->
+  <!-- 7. ÖZEL ONAY MODALI -->
   <div id="modal-confirm" class="modal-backdrop" style="z-index:80;">
     <div class="modal" style="max-width:400px;">
       <div class="modal-header">
@@ -972,41 +1058,41 @@
         <p id="confirm-msg" class="text-muted" style="font-size:13px;"></p>
       </div>
       <div class="modal-footer">
-        <button class="btn" onclick="closeModal('modal-confirm')">Vazgeç</button>
-        <button id="confirm-yes" class="btn btn-red">Onayla</button>
+        <div style="display:flex; gap:8px; margin-left:auto;">
+          <button class="btn" onclick="closeModal('modal-confirm')">Vazgeç</button>
+          <button id="confirm-yes" class="btn btn-red-solid">Onayla</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Yazdırma Alanı -->
   <div id="print-zone" style="display:none;"></div>
-
-  <!-- Toast Bildirimleri -->
   <div id="toast-wrap"></div>
 
   <!-- ================= APPLICATION JAVASCRIPT ================= -->
   <script>
-    const STORAGE_KEY = 'tekstil_muhasebe_v2_data';
+    const STORAGE_KEY = 'carix_app_data_v1';
 
     let state = {
       activeCompanyId: null,
       settings: {
+        password: '',
         driveUrl: '',
-        autoSync: false,
-        pin: ''
+        autoSync: false
       },
       companies: []
     };
 
     let currentView = 'dashboard';
     let currentReceiptPreviewId = null;
+    let currentEkstreCariId = null;
     let fisFilter = { type: 'all', search: '' };
     let kasaFilter = { method: 'all', direction: 'all', search: '' };
     let cariFilter = { type: 'all', search: '' };
-    let reportFilter = { start: '', end: '' };
+    let reportState = { active: 'top_purchased_products', start: '', end: '' };
 
     // --- YARDIMCI FONKSİYONLAR ---
-    const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    const uid = () => 'cx_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
 
     function fmtTL(n) {
       return new Intl.NumberFormat('tr-TR', {
@@ -1050,131 +1136,37 @@
       openModal('modal-confirm');
     }
 
-    // --- ÖRNEK VERİLER ---
-    function createDemoState() {
-      return {
-        activeCompanyId: 'comp_bunyamin',
-        settings: { driveUrl: '', autoSync: false, pin: '' },
-        companies: [
-          {
-            id: 'comp_bunyamin',
-            name: 'Bünyamin Tekstil',
-            sector: 'Örme Kumaş & Toptan Konfeksiyon',
-            receiptSeq: 4,
-            caris: [
-              { id: 'c_metais', name: 'Metais Kumaş', type: 'tedarikci', phone: '0532 411 22 33', note: 'Ana örme kumaş tedarikçisi' },
-              { id: 'c_bursa', name: 'Bursa İplik A.Ş.', type: 'tedarikci', phone: '0533 612 44 55', note: '30/1 ve 20/1 penye iplik' },
-              { id: 'c_yildiz', name: 'Yıldız Giyim Ltd.', type: 'musteri', phone: '0535 220 88 99', note: '30 gün vadeli çalışılır' },
-              { id: 'c_modaline', name: 'ModaLine Tekstil', type: 'musteri', phone: '0536 901 33 44', note: 'Aylık düzenli sevkiyat' }
-            ],
-            receipts: [
-              {
-                id: 'r1', no: 'FŞ-2026-0001', date: '2026-11-12', type: 'alis', cariId: 'c_metais',
-                note: '30 gün vade',
-                items: [
-                  { name: '30/1 Penye Süprem (Siyah)', qty: 400, unit: 'Kg', price: 240, total: 96000 },
-                  { name: 'Likralı Ribana (Siyah)', qty: 50, unit: 'Kg', price: 260, total: 13000 }
-                ],
-                subtotal: 109000, discount: 0, matrah: 109000, kdvRate: 10, kdvAmount: 10900, grandTotal: 119900,
-                advanceAmount: 40000, advanceMethod: 'Banka / Havale-EFT'
-              },
-              {
-                id: 'r2', no: 'FŞ-2026-0002', date: '2026-11-20', type: 'alis', cariId: 'c_bursa',
-                note: 'İplik sevkiyatı',
-                items: [
-                  { name: '20/1 Kompakt Penye İplik', qty: 300, unit: 'Kg', price: 210, total: 63000 }
-                ],
-                subtotal: 63000, discount: 1000, matrah: 62000, kdvRate: 10, kdvAmount: 6200, grandTotal: 68200,
-                advanceAmount: 0, advanceMethod: 'Nakit Kasa'
-              },
-              {
-                id: 'r3', no: 'FŞ-2026-0003', date: '2026-12-02', type: 'satis', cariId: 'c_yildiz',
-                note: 'Mallar eksiksiz teslim edildi',
-                items: [
-                  { name: '30/1 Penye Süprem (Siyah)', qty: 120, unit: 'Kg', price: 290, total: 34800 },
-                  { name: '2 İplik Şardonlu (Ekru)', qty: 85, unit: 'Kg', price: 260, total: 22100 }
-                ],
-                subtotal: 56900, discount: 900, matrah: 56000, kdvRate: 10, kdvAmount: 5600, grandTotal: 61600,
-                advanceAmount: 15000, advanceMethod: 'Nakit Kasa'
-              },
-              {
-                id: 'r4', no: 'FŞ-2026-0004', date: '2026-12-06', type: 'satis', cariId: 'c_modaline',
-                note: 'Kışlık parti sevkiyatı',
-                items: [
-                  { name: '3 İplik Şardonlu Kumaş (Antrasit)', qty: 250, unit: 'Kg', price: 320, total: 80000 }
-                ],
-                subtotal: 80000, discount: 0, matrah: 80000, kdvRate: 0, kdvAmount: 0, grandTotal: 80000,
-                advanceAmount: 25000, advanceMethod: 'Kredi Kartı / POS'
-              }
-            ],
-            payments: [
-              { id: 'p1', date: '2026-11-12', direction: 'odeme', cariId: 'c_metais', method: 'Banka / Havale-EFT', amount: 40000, desc: 'FŞ-2026-0001 Peşinat Ödemesi', receiptId: 'r1' },
-              { id: 'p2', date: '2026-11-28', direction: 'odeme', cariId: 'c_metais', method: 'Nakit Kasa', amount: 30000, desc: 'Kısmi cari ödemesi', receiptId: null },
-              { id: 'p3', date: '2026-12-02', direction: 'tahsilat', cariId: 'c_yildiz', method: 'Nakit Kasa', amount: 15000, desc: 'FŞ-2026-0003 Peşinat Tahsilatı', receiptId: 'r3' },
-              { id: 'p4', date: '2026-12-06', direction: 'tahsilat', cariId: 'c_modaline', method: 'Kredi Kartı / POS', amount: 25000, desc: 'FŞ-2026-0004 Peşinat Tahsilatı', receiptId: 'r4' },
-              { id: 'p5', date: '2026-12-08', direction: 'tahsilat', cariId: 'c_yildiz', method: 'Banka / Havale-EFT', amount: 20000, desc: 'Aralık havale tahsilatı', receiptId: null }
-            ]
-          },
-          {
-            id: 'comp_ayse',
-            name: 'Ayşe Konfeksiyon',
-            sector: 'Kadın Giyim & İhracat',
-            receiptSeq: 2,
-            caris: [
-              { id: 'ac_ege', name: 'Ege Dokuma A.Ş.', type: 'tedarikci', phone: '0532 777 11 22', note: 'Keten & viskon kumaş' },
-              { id: 'ac_nisan', name: 'Nişantaşı Butik', type: 'musteri', phone: '0533 888 99 00', note: 'Sezonluk koleksiyon' }
-            ],
-            receipts: [
-              {
-                id: 'ar1', no: 'FŞ-2026-0001', date: '2026-11-18', type: 'alis', cariId: 'ac_ege',
-                note: 'Keten dokuma alımı',
-                items: [{ name: 'Ham Keten Dokuma', qty: 500, unit: 'Metre', price: 140, total: 70000 }],
-                subtotal: 70000, discount: 0, matrah: 70000, kdvRate: 10, kdvAmount: 7000, grandTotal: 77000,
-                advanceAmount: 27000, advanceMethod: 'Banka / Havale-EFT'
-              },
-              {
-                id: 'ar2', no: 'FŞ-2026-0002', date: '2026-12-04', type: 'satis', cariId: 'ac_nisan',
-                note: 'Gömlek serisi',
-                items: [{ name: 'Keten Gömlek Serisi', qty: 200, unit: 'Adet', price: 600, total: 120000 }],
-                subtotal: 120000, discount: 0, matrah: 120000, kdvRate: 10, kdvAmount: 12000, grandTotal: 132000,
-                advanceAmount: 50000, advanceMethod: 'Banka / Havale-EFT'
-              }
-            ],
-            payments: [
-              { id: 'ap1', date: '2026-11-18', direction: 'odeme', cariId: 'ac_ege', method: 'Banka / Havale-EFT', amount: 27000, desc: 'FŞ-2026-0001 Peşinat Ödemesi', receiptId: 'ar1' },
-              { id: 'ap2', date: '2026-12-04', direction: 'tahsilat', cariId: 'ac_nisan', method: 'Banka / Havale-EFT', amount: 50000, desc: 'FŞ-2026-0002 Peşinat Tahsilatı', receiptId: 'ar2' }
-            ]
-          }
-        ]
-      };
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(successMsg);
     }
 
-    // --- KAYDETME & GOOGLE DRIVE SENKRONİZASYONU ---
+    // --- VERİ YÜKLEME & KAYDETME (SIFIR DEMO VERİ) ---
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.companies) && parsed.companies.length > 0) {
+          if (parsed && Array.isArray(parsed.companies)) {
             state = parsed;
-            if (!state.settings) state.settings = { driveUrl: '', autoSync: false, pin: '' };
-            if (!state.companies.some(c => c.id === state.activeCompanyId)) {
+            if (!state.settings) state.settings = { password: '', driveUrl: '', autoSync: false };
+            if (state.companies.length > 0 && !state.companies.some(c => c.id === state.activeCompanyId)) {
               state.activeCompanyId = state.companies[0].id;
             }
             return;
           }
         }
       } catch (e) { console.error(e); }
-      state = createDemoState();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function updateSyncBadge(status, text) {
-      const el = document.getElementById('sync-status');
-      const txt = document.getElementById('sync-status-text');
-      if (!el || !txt) return;
-      el.className = 'sync-pill hide-sm ' + (status || '');
-      txt.textContent = text;
+      state = {
+        activeCompanyId: null,
+        settings: { password: '', driveUrl: '', autoSync: false },
+        companies: []
+      };
     }
 
     function saveState(skipSync = false) {
@@ -1190,12 +1182,75 @@
       }
     }
 
+    // --- ZORUNLU ŞİFRE / PIN KİLİDİ ---
+    function showAuthScreen() {
+      const overlay = document.getElementById('auth-overlay');
+      const title = document.getElementById('auth-title');
+      const desc = document.getElementById('auth-desc');
+      const pass = document.getElementById('auth-pass');
+      const passConf = document.getElementById('auth-pass-confirm');
+      const btn = document.getElementById('auth-btn');
+
+      pass.value = '';
+      passConf.value = '';
+
+      if (!state.settings.password) {
+        title.textContent = 'CariX Kurulum — Şifre Belirleyin';
+        desc.textContent = 'Verilerinizi korumak için en az 4 karakterli bir giriş şifresi veya PIN kodu belirleyin.';
+        passConf.style.display = 'block';
+        passConf.required = true;
+        btn.textContent = 'Şifreyi Kaydet ve Başla';
+      } else {
+        title.textContent = 'CariX Giriş';
+        desc.textContent = 'Panele erişmek için şifrenizi girin.';
+        passConf.style.display = 'none';
+        passConf.required = false;
+        btn.textContent = 'Giriş Yap';
+      }
+      overlay.classList.add('open');
+      setTimeout(() => pass.focus(), 80);
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('auth-pass').value.trim();
+      const p2 = document.getElementById('auth-pass-confirm').value.trim();
+
+      if (!state.settings.password) {
+        if (p1.length < 4) { toast('Şifre en az 4 karakter olmalıdır.', 'error'); return; }
+        if (p1 !== p2) { toast('Şifreler birbiriyle eşleşmiyor!', 'error'); return; }
+        state.settings.password = p1;
+        saveState(true);
+        document.getElementById('auth-overlay').classList.remove('open');
+        toast('Şifreniz oluşturuldu. CariX\'e hoş geldiniz!');
+      } else {
+        if (p1 === state.settings.password) {
+          document.getElementById('auth-overlay').classList.remove('open');
+        } else {
+          toast('Hatalı şifre!', 'error');
+          document.getElementById('auth-pass').value = '';
+          document.getElementById('auth-pass').focus();
+        }
+      }
+    }
+
+    function lockApp() {
+      toggleSidebar(false);
+      showAuthScreen();
+    }
+
+    // --- GOOGLE DRIVE SENKRONİZASYONU ---
+    function updateSyncBadge(status, text) {
+      const el = document.getElementById('sync-status');
+      const txt = document.getElementById('sync-status-text');
+      if (!el || !txt) return;
+      el.className = 'sync-pill hide-sm ' + (status || '');
+      txt.textContent = text;
+    }
+
     async function syncToDrive(silent = false) {
       const url = (state.settings.driveUrl || '').trim();
-      if (!url) {
-        if (!silent) toast('Önce Google Apps Script URL adresini girin.', 'error');
-        return;
-      }
+      if (!url) { if (!silent) toast('Önce Google Apps Script URL girin.', 'error'); return; }
       updateSyncBadge('saving', 'Kaydediliyor...');
       try {
         await fetch(url, {
@@ -1214,61 +1269,128 @@
 
     async function restoreFromDrive() {
       const url = (state.settings.driveUrl || '').trim();
-      if (!url) { toast('Önce Google Apps Script URL adresini girin.', 'error'); return; }
+      if (!url) { toast('Önce Google Apps Script URL girin.', 'error'); return; }
       updateSyncBadge('saving', 'Yükleniyor...');
       try {
         const res = await fetch(url);
         const data = await res.json();
-        if (!data || !Array.isArray(data.companies)) throw new Error('Geçersiz veri');
+        if (!data || !Array.isArray(data.companies)) throw new Error();
         state = data;
         saveState(true);
         renderCompanySwitcher();
         renderView();
         updateSyncBadge('ok', 'Drive Güncel');
-        toast('Google Drive yedeği başarıyla geri yüklendi.');
+        toast('Google Drive yedeği geri yüklendi.');
       } catch (err) {
         updateSyncBadge('', 'Lokal Mod');
-        toast('Drive\'dan veri çekilemedi (CORS veya URL kontrol edin).', 'error');
+        toast('Drive\'dan veri çekilemedi.', 'error');
       }
     }
 
     function getCompany() {
-      return state.companies.find(c => c.id === state.activeCompanyId) || state.companies[0];
+      return state.companies.find(c => c.id === state.activeCompanyId) || null;
+    }
+
+    // --- FİRMA YÖNETİMİ ---
+    function renderCompanySwitcher() {
+      const sel = document.getElementById('company-switcher');
+      const editBtn = document.getElementById('btn-edit-comp');
+      if (state.companies.length === 0) {
+        sel.innerHTML = '<option value="">Firma Eklenmedi</option>';
+        editBtn.style.display = 'none';
+      } else {
+        sel.innerHTML = state.companies.map(c =>
+          `<option value="${c.id}" ${c.id === state.activeCompanyId ? 'selected' : ''}>${esc(c.name)}</option>`
+        ).join('');
+        editBtn.style.display = 'inline-flex';
+      }
+    }
+
+    function switchCompany(id) {
+      if (!id) return;
+      state.activeCompanyId = id;
+      saveState(true);
+      renderCompanySwitcher();
+      navigate(currentView);
+    }
+
+    function openCompanyModal(editId = null) {
+      document.getElementById('comp-id').value = editId || '';
+      const delBtn = document.getElementById('btn-delete-comp');
+      if (editId) {
+        const c = state.companies.find(x => x.id === editId);
+        if (!c) return;
+        document.getElementById('comp-modal-title').textContent = 'Firmayı Düzenle';
+        document.getElementById('comp-name').value = c.name;
+        document.getElementById('comp-sector').value = c.sector || '';
+        delBtn.style.display = 'inline-flex';
+      } else {
+        document.getElementById('comp-modal-title').textContent = 'Yeni Firma Ekle';
+        document.getElementById('comp-name').value = '';
+        document.getElementById('comp-sector').value = '';
+        delBtn.style.display = 'none';
+      }
+      openModal('modal-company');
+    }
+
+    function saveCompany(e) {
+      e.preventDefault();
+      const id = document.getElementById('comp-id').value;
+      const name = document.getElementById('comp-name').value.trim();
+      const sector = document.getElementById('comp-sector').value.trim();
+      if (!name) return;
+
+      if (id) {
+        const c = state.companies.find(x => x.id === id);
+        if (c) { c.name = name; c.sector = sector; }
+        toast('Firma bilgileri güncellendi.');
+      } else {
+        const newC = { id: uid(), name, sector, receiptSeq: 0, caris: [], receipts: [], payments: [] };
+        state.companies.push(newC);
+        state.activeCompanyId = newC.id;
+        toast(`"${name}" firması oluşturuldu.`);
+      }
+      saveState();
+      closeModal('modal-company');
+      renderCompanySwitcher();
+      navigate(currentView);
+    }
+
+    function deleteActiveCompany() {
+      const comp = getCompany();
+      if (!comp) return;
+      askConfirm('Firmayı Sil', `"${comp.name}" firması ve içindeki tüm cariler, fişler ve ödemeler kalıcı olarak silinecek.`, () => {
+        state.companies = state.companies.filter(c => c.id !== comp.id);
+        state.activeCompanyId = state.companies.length ? state.companies[0].id : null;
+        saveState();
+        closeModal('modal-company');
+        renderCompanySwitcher();
+        navigate('dashboard');
+        toast('Firma silindi.', 'info');
+      });
     }
 
     // --- MUHASEBE HESAPLAMALARI ---
-    // Pozitif Bakiye (> 0): Müşteriden Alacağımız
-    // Negatif Bakiye (< 0): Tedarikçiye Borcumuz
     function getReceiptBalanceEffect(receipt, cari) {
       const amt = Number(receipt.grandTotal) || 0;
       if (receipt.type === 'satis') return +amt;
       if (receipt.type === 'alis') return -amt;
-      // İade fişi: Müşteri iadesi alacağı azaltır (-), Tedarikçi iadesi borcu azaltır (+)
-      if (receipt.type === 'iade') {
-        return (cari && cari.type === 'tedarikci') ? +amt : -amt;
-      }
+      if (receipt.type === 'iade') return (cari && cari.type === 'tedarikci') ? +amt : -amt;
       return 0;
     }
 
     function computeCompanyMetrics(comp) {
       const cariMap = {};
       comp.caris.forEach(c => {
-        cariMap[c.id] = {
-          cari: c,
-          totalPurchase: 0,
-          purchaseCount: 0,
-          totalSale: 0,
-          saleCount: 0,
-          balance: 0
-        };
+        cariMap[c.id] = { cari: c, totalPurchase: 0, totalSale: 0, balance: 0 };
       });
 
       comp.receipts.forEach(r => {
         const s = cariMap[r.cariId];
         if (!s) return;
         const amt = Number(r.grandTotal) || 0;
-        if (r.type === 'alis') { s.totalPurchase += amt; s.purchaseCount++; }
-        if (r.type === 'satis') { s.totalSale += amt; s.saleCount++; }
+        if (r.type === 'alis') s.totalPurchase += amt;
+        if (r.type === 'satis') s.totalSale += amt;
         s.balance += getReceiptBalanceEffect(r, s.cari);
       });
 
@@ -1282,22 +1404,16 @@
         const amt = Number(p.amount) || 0;
         const s = cariMap[p.cariId];
         if (s) {
-          if (p.direction === 'tahsilat') s.balance -= amt;
+          if (p.direction === 'al') s.balance -= amt;
           else s.balance += amt;
         }
         if (cashMethods[p.method]) {
-          if (p.direction === 'tahsilat') {
-            cashMethods[p.method].in += amt;
-            cashMethods[p.method].net += amt;
-          } else {
-            cashMethods[p.method].out += amt;
-            cashMethods[p.method].net -= amt;
-          }
+          if (p.direction === 'al') { cashMethods[p.method].in += amt; cashMethods[p.method].net += amt; }
+          else { cashMethods[p.method].out += amt; cashMethods[p.method].net -= amt; }
         }
       });
 
-      let totalReceivable = 0;
-      let totalPayable = 0;
+      let totalReceivable = 0, totalPayable = 0;
       Object.values(cariMap).forEach(s => {
         if (s.balance > 0.005) totalReceivable += s.balance;
         else if (s.balance < -0.005) totalPayable += Math.abs(s.balance);
@@ -1306,34 +1422,25 @@
       return { cariMap, cashMethods, totalReceivable, totalPayable };
     }
 
-    // Bir carinin belirli bir fişten önceki ve sonraki bakiyesini kronolojik hesaplar
     function getCariLedger(comp, cariId) {
       const cari = comp.caris.find(c => c.id === cariId);
       const events = [];
 
       comp.receipts.filter(r => r.cariId === cariId).forEach(r => {
         events.push({
-          kind: 'receipt',
-          id: r.id,
-          date: r.date,
-          order: 1,
+          kind: 'receipt', id: r.id, date: r.date, order: 1,
           label: r.type === 'satis' ? `Satış Fişi (${r.no})` : r.type === 'alis' ? `Alış Fişi (${r.no})` : `İade Fişi (${r.no})`,
           desc: r.items.map(i => `${i.name} (${i.qty} ${i.unit})`).join(', '),
-          effect: getReceiptBalanceEffect(r, cari),
-          raw: r
+          effect: getReceiptBalanceEffect(r, cari), raw: r
         });
       });
 
       comp.payments.filter(p => p.cariId === cariId).forEach(p => {
         events.push({
-          kind: 'payment',
-          id: p.id,
-          date: p.date,
-          order: 2,
-          label: p.direction === 'tahsilat' ? `Tahsilat (${p.method})` : `Ödeme (${p.method})`,
+          kind: 'payment', id: p.id, date: p.date, order: 2,
+          label: p.direction === 'al' ? `Ödeme Alındı (${p.method})` : `Ödeme Yapıldı (${p.method})`,
           desc: p.desc || '-',
-          effect: p.direction === 'tahsilat' ? -Number(p.amount) : +Number(p.amount),
-          raw: p
+          effect: p.direction === 'al' ? -Number(p.amount) : +Number(p.amount), raw: p
         });
       });
 
@@ -1347,43 +1454,6 @@
       });
     }
 
-    // --- FİRMA GEÇİŞİ ---
-    function renderCompanySwitcher() {
-      const sel = document.getElementById('company-switcher');
-      sel.innerHTML = state.companies.map(c =>
-        `<option value="${c.id}" ${c.id === state.activeCompanyId ? 'selected' : ''}>${esc(c.name)}</option>`
-      ).join('');
-    }
-
-    function switchCompany(id) {
-      state.activeCompanyId = id;
-      saveState(true);
-      renderCompanySwitcher();
-      renderView();
-      toast(`"${getCompany().name}" aktif edildi.`, 'info');
-    }
-
-    function openCompanyModal() {
-      document.getElementById('comp-name').value = '';
-      document.getElementById('comp-sector').value = '';
-      openModal('modal-company');
-    }
-
-    function saveCompany(e) {
-      e.preventDefault();
-      const name = document.getElementById('comp-name').value.trim();
-      const sector = document.getElementById('comp-sector').value.trim() || 'Tekstil';
-      if (!name) return;
-      const newC = { id: uid(), name, sector, receiptSeq: 0, caris: [], receipts: [], payments: [] };
-      state.companies.push(newC);
-      state.activeCompanyId = newC.id;
-      saveState();
-      closeModal('modal-company');
-      renderCompanySwitcher();
-      renderView();
-      toast(`"${name}" firması oluşturuldu.`);
-    }
-
     // --- NAVİGASYON ---
     function navigate(view) {
       currentView = view;
@@ -1391,27 +1461,44 @@
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === view);
       });
+      const comp = getCompany();
       const meta = {
-        dashboard: ['Özet Paneli', 'Aktif firmanın alacak, borç ve kasa/banka özeti'],
-        fisler: ['Fişler (+KDV)', 'Çok kalemli alış, satış ve iade fişleri'],
-        kasa: ['Kasa & Ödemeler', 'Nakit kasa, banka/havale ve kredi kartı/POS hareketleri'],
-        cariler: ['Cariler & Ekstre', 'Tedarikçi ve müşteri listesi, detaylı cari ekstreler'],
-        raporlar: ['Raporlar & Mizan', 'Tedarikçi/müşteri sıralamaları, genel mizan ve Excel çıktısı'],
-        ayarlar: ['Ayarlar & Drive Senkron', 'Google Drive otomatik yedekleme, JSON yedek ve PIN kilidi']
+        dashboard: ['Özet Paneli', 'Anlık alacak, borç ve kasa/banka durumu'],
+        fisler: ['Fişler (+KDV)', 'Çok kalemli ürün alış, satış ve iade fişleri'],
+        kasa: ['Kasa & Ödemeler', 'Ödeme Al / Ödeme Yap hareketleri'],
+        cariler: ['Cariler & Ekstre', 'Müşteri ve tedarikçi listesi ile cari ekstreler'],
+        raporlar: ['Raporlar', 'Ürün, müşteri, tedarikçi analizleri ve genel mizan'],
+        ayarlar: ['Ayarlar & Drive Senkron', 'Google Drive yedekleme, şifre ve veri yönetimi']
       };
       document.getElementById('page-title').textContent = meta[view][0];
-      document.getElementById('page-sub').textContent = `${getCompany().name} — ${meta[view][1]}`;
+      document.getElementById('page-sub').textContent = comp ? `${comp.name} — ${meta[view][1]}` : 'CariX Ön Muhasebe Sistemi';
       renderView();
+    }
+
+    function renderOnboarding(root) {
+      root.innerHTML = `
+        <div class="onboarding-card">
+          <div class="brand-icon" style="width:56px; height:56px; font-size:22px;">CX</div>
+          <h2 style="font-size:20px; font-weight:800;">CariX'e Hoş Geldiniz</h2>
+          <p class="text-muted" style="font-size:13.5px; max-width:420px;">
+            Başlamak için ilk firmanızı ekleyin. Her firma kendi carileri, fişleri, kasa hareketleri ve raporlarıyla tamamen bağımsız çalışır.
+          </p>
+          <button class="btn btn-primary btn-lg" style="margin-top:8px;" onclick="openCompanyModal()">+ Yeni Firma Ekle</button>
+        </div>
+      `;
     }
 
     function renderView() {
       const root = document.getElementById('app-content');
+      if (currentView === 'ayarlar') { renderAyarlar(root); return; }
+      const comp = getCompany();
+      if (!comp) { renderOnboarding(root); return; }
+
       if (currentView === 'dashboard') renderDashboard(root);
       else if (currentView === 'fisler') renderFisler(root);
       else if (currentView === 'kasa') renderKasa(root);
       else if (currentView === 'cariler') renderCariler(root);
       else if (currentView === 'raporlar') renderRaporlar(root);
-      else if (currentView === 'ayarlar') renderAyarlar(root);
     }
 
     // ================= 1. ÖZET PANELİ =================
@@ -1429,7 +1516,7 @@
           <div class="kpi-card">
             <div class="kpi-label"><span>Toplam Alacak</span><span class="badge badge-green">Müşteriler</span></div>
             <div class="kpi-val text-green">${fmtTL(m.totalReceivable)}</div>
-            <div class="kpi-sub">Tahsil edilecek bakiye</div>
+            <div class="kpi-sub">Alınacak açık bakiye</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label"><span>Toplam Borç</span><span class="badge badge-red">Tedarikçiler</span></div>
@@ -1449,12 +1536,18 @@
           <div class="kpi-card">
             <div class="kpi-label"><span>Kredi Kartı / POS</span><span class="badge badge-amber">POS</span></div>
             <div class="kpi-val">${fmtTL(m.cashMethods['Kredi Kartı / POS'].net)}</div>
-            <div class="kpi-sub">Toplam Çekim: ${fmtTL(m.cashMethods['Kredi Kartı / POS'].in)}</div>
+            <div class="kpi-sub">Giren: ${fmtTL(m.cashMethods['Kredi Kartı / POS'].in)}</div>
           </div>
         </div>
 
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="openReceiptModal()">+ Yeni Fiş Kes</button>
+          <button class="btn btn-green" onclick="openPaymentModal('al')">+ Ödeme Al</button>
+          <button class="btn btn-red" onclick="openPaymentModal('yap')">− Ödeme Yap</button>
+          <button class="btn" onclick="openCariModal()">+ Yeni Cari Ekle</button>
+        </div>
+
         <div class="grid-2">
-          <!-- Son Kesilen Fişler -->
           <div class="card">
             <div class="card-header">
               <div class="card-title">Son Kesilen Fişler</div>
@@ -1479,24 +1572,23 @@
             </div>
           </div>
 
-          <!-- Son Ödeme Hareketleri -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">Son Kasa &amp; Ödeme Hareketleri</div>
+              <div class="card-title">Son Ödeme Hareketleri</div>
               <button class="btn btn-sm" onclick="navigate('kasa')">Tümü →</button>
             </div>
             <div class="table-wrap">
               ${recentPayments.length === 0 ? `<div class="card-pad text-muted" style="text-align:center;">Henüz ödeme hareketi yok.</div>` : `
                 <table>
-                  <thead><tr><th>Tarih</th><th>Cari</th><th>Yöntem</th><th class="num">Tutar</th></tr></thead>
+                  <thead><tr><th>Tarih</th><th>Cari</th><th>İşlem / Yöntem</th><th class="num">Tutar</th></tr></thead>
                   <tbody>
                     ${recentPayments.map(p => `
                       <tr>
                         <td class="text-muted" style="font-size:12px;">${fmtDate(p.date)}</td>
                         <td>${esc(cariNames[p.cariId] || '-')}</td>
                         <td><span class="badge badge-gray">${esc(p.method)}</span></td>
-                        <td class="num ${p.direction === 'tahsilat' ? 'text-green' : 'text-red'}">
-                          <strong>${p.direction === 'tahsilat' ? '+' : '-'}${fmtTL(p.amount)}</strong>
+                        <td class="num ${p.direction === 'al' ? 'text-green' : 'text-red'}">
+                          <strong>${p.direction === 'al' ? '+' : '-'}${fmtTL(p.amount)}</strong>
                         </td>
                       </tr>
                     `).join('')}
@@ -1546,18 +1638,10 @@
 
         <div class="card">
           <div class="table-wrap">
-            ${list.length === 0 ? `<div class="card-pad text-muted" style="text-align:center;">Kayıtlı fiş bulunamadı.</div>` : `
+            ${list.length === 0 ? `<div class="card-pad text-muted" style="text-align:center;">Henüz fiş kaydı bulunmuyor.</div>` : `
               <table>
                 <thead>
-                  <tr>
-                    <th>Fiş No / Tarih</th>
-                    <th>Tür</th>
-                    <th>Cari</th>
-                    <th>Kalem</th>
-                    <th class="num">KDV</th>
-                    <th class="num">Genel Toplam</th>
-                    <th class="num">İşlem</th>
-                  </tr>
+                  <tr><th>Fiş No / Tarih</th><th>Tür</th><th>Cari</th><th>Ürün</th><th class="num">KDV</th><th class="num">Genel Toplam</th><th class="num">İşlem</th></tr>
                 </thead>
                 <tbody>
                   ${list.map(r => `
@@ -1565,7 +1649,7 @@
                       <td><strong>${esc(r.no)}</strong><div class="text-muted" style="font-size:11px;">${fmtDate(r.date)}</div></td>
                       <td>${getReceiptBadge(r.type)}</td>
                       <td>${esc(cariNames[r.cariId] || '-')}</td>
-                      <td class="text-muted">${r.items.length} satır</td>
+                      <td class="text-muted">${r.items.length} kalem</td>
                       <td class="num text-muted">${r.kdvRate > 0 ? `%${r.kdvRate}` : 'KDV\'siz'}</td>
                       <td class="num"><strong>${fmtTL(r.grandTotal)}</strong></td>
                       <td class="num" onclick="event.stopPropagation()">
@@ -1582,9 +1666,9 @@
       `;
     }
 
-    // --- FİŞ OLUŞTURMA ---
     function openReceiptModal() {
       const comp = getCompany();
+      if (!comp) { toast('Önce bir firma eklemelisiniz.', 'error'); openCompanyModal(); return; }
       if (comp.caris.length === 0) {
         toast('Fiş kesmeden önce en az bir cari eklemelisiniz.', 'error');
         navigate('cariler');
@@ -1597,12 +1681,12 @@
       document.getElementById('rec-date').value = todayISO();
       document.getElementById('rec-note').value = '';
       document.getElementById('rec-discount').value = '0';
-      document.getElementById('rec-kdv-rate').value = '10';
+      document.getElementById('rec-kdv-rate').value = '20';
       document.getElementById('rec-advance').value = '';
       populateReceiptCaris();
 
       document.getElementById('rec-rows').innerHTML = '';
-      addReceiptRow();
+      addReceiptRow(false);
       recalcReceipt();
       openModal('modal-receipt');
     }
@@ -1619,18 +1703,20 @@
       ).join('');
     }
 
-    function addReceiptRow() {
+    function addReceiptRow(scrollToNew = false) {
       const tbody = document.getElementById('rec-rows');
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td><input type="text" class="text-input r-name" required placeholder="Örn: 30/1 Penye Süprem" /></td>
+        <td><input type="text" class="text-input r-name" required placeholder="Ürün adı yazın..." /></td>
         <td><input type="number" step="any" min="0.01" class="text-input r-qty" required value="1" oninput="recalcReceipt()" /></td>
         <td>
           <select class="select-input r-unit">
+            <option value="Adet" selected>Adet</option>
+            <option value="Koli">Koli</option>
+            <option value="Paket">Paket</option>
             <option value="Kg">Kg</option>
             <option value="Metre">Metre</option>
-            <option value="Top">Top</option>
-            <option value="Adet">Adet</option>
+            <option value="Takım">Takım</option>
           </select>
         </td>
         <td><input type="number" step="any" min="0" class="text-input r-price" required placeholder="0.00" oninput="recalcReceipt()" /></td>
@@ -1638,6 +1724,10 @@
         <td class="num"><button type="button" class="btn btn-icon btn-red" onclick="this.closest('tr').remove(); recalcReceipt();">✕</button></td>
       `;
       tbody.appendChild(tr);
+      if (scrollToNew) {
+        tr.querySelector('.r-name').focus();
+        tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function recalcReceipt() {
@@ -1656,7 +1746,6 @@
       const grand = matrah + kdvAmount;
 
       document.getElementById('calc-subtotal').textContent = fmtTL(subtotal);
-      document.getElementById('calc-matrah').textContent = fmtTL(matrah);
       document.getElementById('calc-kdv').textContent = fmtTL(kdvAmount);
       document.getElementById('calc-grand').textContent = fmtTL(grand);
     }
@@ -1695,15 +1784,7 @@
         type: document.getElementById('rec-type').value,
         cariId: document.getElementById('rec-cari').value,
         note: document.getElementById('rec-note').value.trim(),
-        items,
-        subtotal,
-        discount,
-        matrah,
-        kdvRate,
-        kdvAmount,
-        grandTotal,
-        advanceAmount,
-        advanceMethod
+        items, subtotal, discount, matrah, kdvRate, kdvAmount, grandTotal, advanceAmount, advanceMethod
       };
 
       comp.receipts.push(rec);
@@ -1713,11 +1794,11 @@
         comp.payments.push({
           id: uid(),
           date: rec.date,
-          direction: rec.type === 'alis' ? 'odeme' : 'tahsilat',
+          direction: rec.type === 'alis' ? 'yap' : 'al',
           cariId: rec.cariId,
           method: advanceMethod,
           amount: advanceAmount,
-          desc: `${rec.no} Peşinat ${rec.type === 'alis' ? 'Ödemesi' : 'Tahsilatı'}`,
+          desc: `${rec.no} Peşinat`,
           receiptId: rec.id
         });
       }
@@ -1725,12 +1806,12 @@
       saveState();
       closeModal('modal-receipt');
       renderView();
-      toast(`${rec.no} kaydedildi ve cariye işlendi.`);
+      toast(`${rec.no} kaydedildi.`);
       openReceiptPreview(rec.id);
     }
 
     function deleteReceipt(recId) {
-      askConfirm('Fişi Sil', 'Bu fiş ve varsa fişe bağlı peşinat ödemesi silinecektir. Cari bakiyesi otomatik güncellenir.', () => {
+      askConfirm('Fişi Sil', 'Bu fiş ve varsa fişe bağlı peşinat silinecektir. Cari bakiyesi otomatik güncellenir.', () => {
         const comp = getCompany();
         comp.receipts = comp.receipts.filter(r => r.id !== recId);
         comp.payments = comp.payments.filter(p => p.receiptId !== recId);
@@ -1740,7 +1821,6 @@
       });
     }
 
-    // --- FİŞ ÖNİZLEME & WHATSAPP / PDF ---
     function openReceiptPreview(recId) {
       const comp = getCompany();
       const r = comp.receipts.find(x => x.id === recId);
@@ -1753,9 +1833,8 @@
 
       const prevBalance = recEntry ? recEntry.prevBalance : 0;
       const afterReceipt = recEntry ? recEntry.balance : 0;
-      // Peşinat varsa güncel bakiyeye yansıt
       const linkedPay = comp.payments.find(p => p.receiptId === r.id);
-      const payEffect = linkedPay ? (linkedPay.direction === 'tahsilat' ? -linkedPay.amount : +linkedPay.amount) : 0;
+      const payEffect = linkedPay ? (linkedPay.direction === 'al' ? -linkedPay.amount : +linkedPay.amount) : 0;
       const currentBalance = afterReceipt + payEffect;
       const kalanFis = (r.grandTotal - (r.advanceAmount || 0));
 
@@ -1765,7 +1844,7 @@
       document.getElementById('receipt-print-content').innerHTML = `
         <div class="receipt-head">
           <div>
-            <div style="font-size:18px; font-weight:800; letter-spacing:-0.01em;">${esc(comp.name).toUpperCase()}</div>
+            <div style="font-size:18px; font-weight:800;">${esc(comp.name).toUpperCase()}</div>
             <div style="font-size:12px; color:#475569;">${esc(comp.sector || '')}</div>
           </div>
           <div style="text-align:right;">
@@ -1774,22 +1853,13 @@
             <div style="font-size:12px; color:#334155;"><strong>Tarih:</strong> ${fmtDate(r.date)}</div>
           </div>
         </div>
-
         <div style="margin-bottom:12px; font-size:13px;">
           <strong>Sayın:</strong> ${esc(cari ? cari.name : '-')}
           ${cari && cari.phone ? `<span style="color:#64748b; margin-left:10px;">Tel: ${esc(cari.phone)}</span>` : ''}
         </div>
-
         <table>
           <thead>
-            <tr>
-              <th style="width:36px;">#</th>
-              <th>Ürün / Kumaş Cinsi</th>
-              <th class="num">Miktar</th>
-              <th>Birim</th>
-              <th class="num">Birim Fiyat</th>
-              <th class="num">Tutar</th>
-            </tr>
+            <tr><th style="width:36px;">#</th><th>Ürün Adı</th><th class="num">Miktar</th><th>Birim</th><th class="num">Birim Fiyat</th><th class="num">Tutar</th></tr>
           </thead>
           <tbody>
             ${r.items.map((it, idx) => `
@@ -1804,7 +1874,6 @@
             `).join('')}
           </tbody>
         </table>
-
         <div class="receipt-totals">
           <div class="receipt-totals-row"><span>Ara Toplam</span><span>${fmtTL(r.subtotal)}</span></div>
           ${r.discount > 0 ? `<div class="receipt-totals-row"><span>İskonto</span><span>-${fmtTL(r.discount)}</span></div>` : ''}
@@ -1815,16 +1884,13 @@
           <div class="receipt-totals-row grand"><span>Genel Toplam ${r.kdvRate > 0 ? '(KDV Dahil)' : ''}</span><span>${fmtTL(r.grandTotal)}</span></div>
           ${r.advanceAmount > 0 ? `<div class="receipt-totals-row"><span>Peşinat (${esc(r.advanceMethod)})</span><span>${fmtTL(r.advanceAmount)}</span></div>` : ''}
         </div>
-
         <div class="mutabakat-box">
           <div><span>Önceki Bakiye</span><strong>${balText(prevBalance)}</strong></div>
           <div><span>Bu Fişten Kalan</span><strong>${fmtTL(kalanFis)}</strong></div>
           <div><span>Güncel Cari Bakiye</span><strong>${balText(currentBalance)}</strong></div>
         </div>
-
         ${r.note ? `<div style="margin-top:12px; font-size:12px; color:#475569;"><strong>Not:</strong> ${esc(r.note)}</div>` : ''}
       `;
-
       openModal('modal-receipt-view');
     }
 
@@ -1851,17 +1917,10 @@
         ...(r.advanceAmount > 0 ? [`Peşinat (${r.advanceMethod}): ${fmtTL(r.advanceAmount)}`] : []),
         `Güncel Cari Bakiye: *${balStr}*`
       ];
-
-      const ta = document.createElement('textarea');
-      ta.value = lines.join('\n');
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      toast('WhatsApp fiş metni panoya kopyalandı!');
+      copyText(lines.join('\n'), 'WhatsApp fiş metni kopyalandı!');
     }
 
-    // ================= 3. KASA & ÖDEMELER =================
+    // ================= 3. KASA & ÖDEMELER (ÖDEME AL / ÖDEME YAP) =================
     function renderKasa(root) {
       const comp = getCompany();
       const m = computeCompanyMetrics(comp);
@@ -1886,8 +1945,8 @@
               <div class="kpi-label"><span>${name}</span><span class="badge badge-blue">Net</span></div>
               <div class="kpi-val">${fmtTL(d.net)}</div>
               <div class="kpi-sub">
-                <span class="text-green">Giren: ${fmtTL(d.in)}</span> &nbsp;|&nbsp;
-                <span class="text-red">Çıkan: ${fmtTL(d.out)}</span>
+                <span class="text-green">Alınan: ${fmtTL(d.in)}</span> &nbsp;|&nbsp;
+                <span class="text-red">Yapılan: ${fmtTL(d.out)}</span>
               </div>
             </div>
           `).join('')}
@@ -1900,27 +1959,28 @@
             `).join('')}
           </div>
           <div class="filter-group">
-            <input type="text" class="text-input" style="width:200px;" placeholder="Cari veya açıklama ara..." value="${esc(kasaFilter.search)}" oninput="kasaFilter.search=this.value; renderView();" />
-            <button class="btn btn-primary btn-sm" onclick="openPaymentModal()">+ Tahsilat / Ödeme</button>
+            <input type="text" class="text-input" style="width:190px;" placeholder="Cari veya açıklama ara..." value="${esc(kasaFilter.search)}" oninput="kasaFilter.search=this.value; renderView();" />
+            <button class="btn btn-green btn-sm" onclick="openPaymentModal('al')">+ Ödeme Al</button>
+            <button class="btn btn-red btn-sm" onclick="openPaymentModal('yap')">− Ödeme Yap</button>
           </div>
         </div>
 
         <div class="card">
           <div class="table-wrap">
-            ${list.length === 0 ? `<div class="card-pad text-muted" style="text-align:center;">Ödeme hareketi bulunamadı.</div>` : `
+            ${list.length === 0 ? `<div class="card-pad text-muted" style="text-align:center;">Henüz ödeme hareketi bulunmuyor.</div>` : `
               <table>
                 <thead>
-                  <tr><th>Tarih</th><th>Tür</th><th>Cari</th><th>Ödeme Yöntemi</th><th>Açıklama</th><th class="num">Tutar</th><th class="num">İşlem</th></tr>
+                  <tr><th>Tarih</th><th>İşlem</th><th>Cari</th><th>Ödeme Yöntemi</th><th>Açıklama</th><th class="num">Tutar</th><th class="num">Sil</th></tr>
                 </thead>
                 <tbody>
                   ${list.map(p => `
                     <tr>
                       <td class="text-muted">${fmtDate(p.date)}</td>
-                      <td>${p.direction === 'tahsilat' ? '<span class="badge badge-green">Tahsilat</span>' : '<span class="badge badge-red">Ödeme</span>'}</td>
+                      <td>${p.direction === 'al' ? '<span class="badge badge-green">Ödeme Alındı</span>' : '<span class="badge badge-red">Ödeme Yapıldı</span>'}</td>
                       <td><strong>${esc(cariNames[p.cariId] || '-')}</strong></td>
                       <td><span class="badge badge-gray">${esc(p.method)}</span></td>
                       <td class="text-muted">${esc(p.desc || '-')}</td>
-                      <td class="num ${p.direction === 'tahsilat' ? 'text-green' : 'text-red'}"><strong>${p.direction === 'tahsilat' ? '+' : '-'}${fmtTL(p.amount)}</strong></td>
+                      <td class="num ${p.direction === 'al' ? 'text-green' : 'text-red'}"><strong>${p.direction === 'al' ? '+' : '-'}${fmtTL(p.amount)}</strong></td>
                       <td class="num"><button class="btn btn-sm btn-red" onclick="deletePayment('${p.id}')">Sil</button></td>
                     </tr>
                   `).join('')}
@@ -1932,23 +1992,48 @@
       `;
     }
 
-    function openPaymentModal() {
+    function openPaymentModal(direction) {
       const comp = getCompany();
-      if (comp.caris.length === 0) { toast('Önce cari eklemelisiniz.', 'error'); return; }
+      if (!comp) { toast('Önce bir firma eklemelisiniz.', 'error'); openCompanyModal(); return; }
+      if (comp.caris.length === 0) { toast('Önce cari eklemelisiniz.', 'error'); navigate('cariler'); openCariModal(); return; }
+
+      document.getElementById('pay-direction').value = direction;
       document.getElementById('pay-date').value = todayISO();
       document.getElementById('pay-amount').value = '';
       document.getElementById('pay-desc').value = '';
-      document.getElementById('pay-cari').innerHTML = comp.caris.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+
+      const title = document.getElementById('pay-modal-title');
+      const label = document.getElementById('pay-cari-label');
+      const submitBtn = document.getElementById('pay-submit-btn');
+
+      if (direction === 'al') {
+        title.textContent = 'Ödeme Al (Para Girişi)';
+        label.textContent = 'Kimden Ödeme Alındı? *';
+        submitBtn.textContent = 'Ödeme Alındı Olarak Kaydet';
+        submitBtn.className = 'btn btn-green-solid';
+      } else {
+        title.textContent = 'Ödeme Yap (Para Çıkışı)';
+        label.textContent = 'Kime Ödeme Yapıldı? *';
+        submitBtn.textContent = 'Ödeme Yapıldı Olarak Kaydet';
+        submitBtn.className = 'btn btn-red-solid';
+      }
+
+      const sorted = [...comp.caris].sort((a, b) => {
+        const pref = direction === 'al' ? 'musteri' : 'tedarikci';
+        return (a.type === pref ? -1 : 1) - (b.type === pref ? -1 : 1);
+      });
+      document.getElementById('pay-cari').innerHTML = sorted.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
       openModal('modal-payment');
     }
 
     function savePayment(e) {
       e.preventDefault();
       const comp = getCompany();
+      const dir = document.getElementById('pay-direction').value;
       comp.payments.push({
         id: uid(),
         date: document.getElementById('pay-date').value,
-        direction: document.getElementById('pay-direction').value,
+        direction: dir,
         cariId: document.getElementById('pay-cari').value,
         method: document.getElementById('pay-method').value,
         amount: parseFloat(document.getElementById('pay-amount').value) || 0,
@@ -1958,11 +2043,11 @@
       saveState();
       closeModal('modal-payment');
       renderView();
-      toast('Ödeme hareketi kaydedildi.');
+      toast(dir === 'al' ? 'Ödeme alımı kaydedildi.' : 'Ödeme çıkışı kaydedildi.');
     }
 
     function deletePayment(payId) {
-      askConfirm('Ödemeyi Sil', 'Bu ödeme/tahsilat kaydını silmek istediğinize emin misiniz?', () => {
+      askConfirm('Ödemeyi Sil', 'Bu ödeme kaydını silmek istediğinize emin misiniz?', () => {
         const comp = getCompany();
         comp.payments = comp.payments.filter(p => p.id !== payId);
         saveState();
@@ -1971,7 +2056,7 @@
       });
     }
 
-    // ================= 4. CARİLER & DETAYLI EKSTRE =================
+    // ================= 4. CARİLER & EKSTRE =================
     function renderCariler(root) {
       const comp = getCompany();
       const m = computeCompanyMetrics(comp);
@@ -1997,7 +2082,7 @@
 
         <div class="card">
           <div class="table-wrap">
-            ${list.length === 0 ? `<div class="card-pad text-muted" style="text-align:center;">Cari bulunamadı.</div>` : `
+            ${list.length === 0 ? `<div class="card-pad text-muted" style="text-align:center;">Henüz cari eklenmemiş.</div>` : `
               <table>
                 <thead>
                   <tr><th>Cari Ünvanı</th><th>Tip</th><th class="num">Toplam Alış</th><th class="num">Toplam Satış</th><th class="num">Güncel Bakiye</th><th class="num">İşlem</th></tr>
@@ -2034,6 +2119,7 @@
     }
 
     function openCariModal(cariId = null) {
+      if (!getCompany()) { toast('Önce bir firma eklemelisiniz.', 'error'); openCompanyModal(); return; }
       document.getElementById('cari-id').value = cariId || '';
       if (cariId) {
         const c = getCompany().caris.find(x => x.id === cariId);
@@ -2091,6 +2177,7 @@
       const comp = getCompany();
       const cari = comp.caris.find(c => c.id === cariId);
       if (!cari) return;
+      currentEkstreCariId = cariId;
       const ledger = getCariLedger(comp, cariId);
       const finalBal = ledger.length ? ledger[ledger.length - 1].balance : 0;
 
@@ -2105,7 +2192,7 @@
             <div style="text-align:right; font-size:12px;">
               <div><strong>Cari:</strong> ${esc(cari.name)}</div>
               <div><strong>Tarih:</strong> ${fmtDate(todayISO())}</div>
-              <div><strong>Güncel Bakiye:</strong> ${finalBal > 0 ? fmtTL(finalBal) + ' (Alacağımız)' : finalBal < 0 ? fmtTL(Math.abs(finalBal)) + ' (Borcumuz)' : '0,00 ₺'}</div>
+              <div><strong>Güncel Bakiye:</strong> ${finalBal > 0.005 ? fmtTL(finalBal) + ' (Alacağımız)' : finalBal < -0.005 ? fmtTL(Math.abs(finalBal)) + ' (Borcumuz)' : '0,00 ₺'}</div>
             </div>
           </div>
           ${ledger.length === 0 ? `<p style="text-align:center; padding:20px; color:#64748b;">Bu cariye ait hareket bulunmuyor.</p>` : `
@@ -2121,7 +2208,7 @@
                     <td style="font-size:12px; color:#475569;">${esc(ev.desc)}</td>
                     <td class="num">${ev.effect < 0 ? fmtTL(Math.abs(ev.effect)) : '-'}</td>
                     <td class="num">${ev.effect > 0 ? fmtTL(ev.effect) : '-'}</td>
-                    <td class="num"><strong>${fmtTL(Math.abs(ev.balance))} ${ev.balance > 0 ? '(A)' : ev.balance < 0 ? '(B)' : ''}</strong></td>
+                    <td class="num"><strong>${fmtTL(Math.abs(ev.balance))} ${ev.balance > 0.005 ? '(A)' : ev.balance < -0.005 ? '(B)' : ''}</strong></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -2132,131 +2219,214 @@
       openModal('modal-ekstre');
     }
 
-    // ================= 5. RAPORLAR & MİZAN =================
-    function renderRaporlar(root) {
+    function copyWhatsAppEkstre() {
       const comp = getCompany();
-      const filteredReceipts = comp.receipts.filter(r => {
-        if (reportFilter.start && r.date < reportFilter.start) return false;
-        if (reportFilter.end && r.date > reportFilter.end) return false;
+      const cari = comp.caris.find(c => c.id === currentEkstreCariId);
+      if (!cari) return;
+      const ledger = getCariLedger(comp, currentEkstreCariId);
+      const bal = ledger.length ? ledger[ledger.length - 1].balance : 0;
+      const balStr = bal > 0.005 ? `${fmtTL(bal)} (Borçlu)` : bal < -0.005 ? `${fmtTL(Math.abs(bal))} (Alacaklı)` : '0,00 ₺ (Dengede)';
+      const lines = [
+        `*${comp.name.toUpperCase()} — CARİ EKSTRE ÖZETİ*`,
+        `Sayın: ${cari.name} | Tarih: ${fmtDate(todayISO())}`,
+        `Toplam Hareket: ${ledger.length} işlem`,
+        `Güncel Bakiye: *${balStr}*`
+      ];
+      copyText(lines.join('\n'), 'WhatsApp ekstre özeti kopyalandı!');
+    }
+
+    // ================= 5. SEÇİLEBİLİR RAPORLAR =================
+    function getReportData(comp) {
+      const recs = comp.receipts.filter(r => {
+        if (reportState.start && r.date < reportState.start) return false;
+        if (reportState.end && r.date > reportState.end) return false;
         return true;
       });
-
+      const m = computeCompanyMetrics(comp);
       const cariNames = {};
       comp.caris.forEach(c => cariNames[c.id] = c.name);
 
-      const supMap = {}, cusMap = {};
-      let totAlis = 0, totSatis = 0;
+      if (reportState.active === 'top_purchased_products' || reportState.active === 'top_sold_products') {
+        const targetType = reportState.active === 'top_purchased_products' ? 'alis' : 'satis';
+        const map = {};
+        let grand = 0;
+        recs.filter(r => r.type === targetType).forEach(r => {
+          r.items.forEach(it => {
+            const key = `${it.name.trim().toLowerCase()}__${it.unit}`;
+            if (!map[key]) map[key] = { name: it.name.trim(), unit: it.unit, qty: 0, total: 0 };
+            map[key].qty += Number(it.qty) || 0;
+            map[key].total += Number(it.total) || 0;
+            grand += Number(it.total) || 0;
+          });
+        });
+        const rows = Object.values(map).sort((a,b) => b.total - a.total);
+        return { grand, rows };
+      }
 
-      filteredReceipts.forEach(r => {
-        const amt = Number(r.grandTotal) || 0;
-        if (r.type === 'alis') {
-          totAlis += amt;
-          if (!supMap[r.cariId]) supMap[r.cariId] = { name: cariNames[r.cariId] || '-', count: 0, total: 0 };
-          supMap[r.cariId].count++; supMap[r.cariId].total += amt;
-        } else if (r.type === 'satis') {
-          totSatis += amt;
-          if (!cusMap[r.cariId]) cusMap[r.cariId] = { name: cariNames[r.cariId] || '-', count: 0, total: 0 };
-          cusMap[r.cariId].count++; cusMap[r.cariId].total += amt;
-        }
-      });
+      if (reportState.active === 'top_customers' || reportState.active === 'top_suppliers') {
+        const targetType = reportState.active === 'top_customers' ? 'satis' : 'alis';
+        const map = {};
+        let grand = 0;
+        recs.filter(r => r.type === targetType).forEach(r => {
+          const amt = Number(r.grandTotal) || 0;
+          grand += amt;
+          if (!map[r.cariId]) {
+            map[r.cariId] = {
+              name: cariNames[r.cariId] || '-',
+              count: 0,
+              total: 0,
+              balance: m.cariMap[r.cariId] ? m.cariMap[r.cariId].balance : 0
+            };
+          }
+          map[r.cariId].count++;
+          map[r.cariId].total += amt;
+        });
+        const rows = Object.values(map).sort((a,b) => b.total - a.total);
+        return { grand, rows };
+      }
 
-      const supRank = Object.values(supMap).sort((a,b) => b.total - a.total);
-      const cusRank = Object.values(cusMap).sort((a,b) => b.total - a.total);
-      const m = computeCompanyMetrics(comp);
+      // Genel Cari Mizan
+      const rows = Object.values(m.cariMap);
+      return { grand: m.totalReceivable - m.totalPayable, rows };
+    }
+
+    function renderRaporlar(root) {
+      const comp = getCompany();
+      const tabs = [
+        { id: 'top_purchased_products', title: 'En Çok Alınan Ürünler', sub: 'Alış miktar & tutar' },
+        { id: 'top_sold_products', title: 'En Çok Satılan Ürünler', sub: 'Satış miktar & ciro' },
+        { id: 'top_customers', title: 'En Çok Satış Yapılan Müşteriler', sub: 'Müşteri ciro sıralaması' },
+        { id: 'top_suppliers', title: 'En Çok Mal Alınan Tedarikçiler', sub: 'Tedarikçi alım sıralaması' },
+        { id: 'mizan', title: 'Genel Cari Mizan', sub: 'Tüm alacak & borç özeti' }
+      ];
+
+      const { grand, rows } = getReportData(comp);
+      let tableHtml = '';
+
+      if (rows.length === 0) {
+        tableHtml = `<div class="card-pad text-muted" style="text-align:center;">Seçili rapor ve tarih aralığında veri bulunmuyor.</div>`;
+      } else if (reportState.active === 'top_purchased_products' || reportState.active === 'top_sold_products') {
+        const isBuy = reportState.active === 'top_purchased_products';
+        tableHtml = `
+          <table>
+            <thead><tr><th>#</th><th>Ürün Adı</th><th class="num">Toplam Miktar</th><th class="num">${isBuy ? 'Toplam Harcama' : 'Toplam Ciro'}</th><th class="num">Pay (%)</th></tr></thead>
+            <tbody>
+              ${rows.map((r, i) => {
+                const pct = grand > 0 ? ((r.total / grand) * 100).toFixed(1) : '0.0';
+                return `
+                  <tr>
+                    <td class="text-muted">${i + 1}</td>
+                    <td><strong>${esc(r.name)}</strong><div class="bar-track" style="max-width:220px;"><div class="bar-fill" style="width:${pct}%; background:${isBuy ? 'var(--red)' : 'var(--green)'};"></div></div></td>
+                    <td class="num">${r.qty} ${esc(r.unit)}</td>
+                    <td class="num ${isBuy ? 'text-red' : 'text-green'}"><strong>${fmtTL(r.total)}</strong></td>
+                    <td class="num text-muted">%${pct}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      } else if (reportState.active === 'top_customers' || reportState.active === 'top_suppliers') {
+        const isCus = reportState.active === 'top_customers';
+        tableHtml = `
+          <table>
+            <thead><tr><th>#</th><th>${isCus ? 'Müşteri' : 'Tedarikçi'}</th><th class="num">Fiş Adedi</th><th class="num">${isCus ? 'Toplam Satış' : 'Toplam Alım'}</th><th class="num">Pay (%)</th><th class="num">Güncel Bakiye</th></tr></thead>
+            <tbody>
+              ${rows.map((r, i) => {
+                const pct = grand > 0 ? ((r.total / grand) * 100).toFixed(1) : '0.0';
+                return `
+                  <tr>
+                    <td class="text-muted">${i + 1}</td>
+                    <td><strong>${esc(r.name)}</strong><div class="bar-track" style="max-width:200px;"><div class="bar-fill" style="width:${pct}%; background:${isCus ? 'var(--green)' : 'var(--red)'};"></div></div></td>
+                    <td class="num">${r.count}</td>
+                    <td class="num ${isCus ? 'text-green' : 'text-red'}"><strong>${fmtTL(r.total)}</strong></td>
+                    <td class="num text-muted">%${pct}</td>
+                    <td class="num">${fmtTL(Math.abs(r.balance))} ${r.balance > 0.005 ? '<small class="text-green">(A)</small>' : r.balance < -0.005 ? '<small class="text-red">(B)</small>' : ''}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      } else {
+        tableHtml = `
+          <table>
+            <thead><tr><th>Cari Ünvanı</th><th>Tip</th><th class="num">Toplam Alış</th><th class="num">Toplam Satış</th><th class="num">Net Bakiye</th></tr></thead>
+            <tbody>
+              ${rows.map(s => `
+                <tr>
+                  <td><strong>${esc(s.cari.name)}</strong></td>
+                  <td><span class="badge badge-gray">${s.cari.type === 'musteri' ? 'Müşteri' : s.cari.type === 'tedarikci' ? 'Tedarikçi' : 'Her İkisi'}</span></td>
+                  <td class="num">${fmtTL(s.totalPurchase)}</td>
+                  <td class="num">${fmtTL(s.totalSale)}</td>
+                  <td class="num ${s.balance > 0.005 ? 'text-green' : s.balance < -0.005 ? 'text-red' : 'text-muted'}">
+                    <strong>${fmtTL(Math.abs(s.balance))} ${s.balance > 0.005 ? '(Alacak)' : s.balance < -0.005 ? '(Borç)' : ''}</strong>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
 
       root.innerHTML = `
+        <div class="report-tabs">
+          ${tabs.map(t => `
+            <button class="report-tab ${reportState.active === t.id ? 'active' : ''}" onclick="reportState.active='${t.id}'; renderView();">
+              <strong>${t.title}</strong>
+              <span>${t.sub}</span>
+            </button>
+          `).join('')}
+        </div>
+
         <div class="filter-bar">
           <div class="filter-group">
-            <input type="date" class="text-input" style="width:150px;" value="${reportFilter.start}" onchange="reportFilter.start=this.value; renderView();" />
+            <input type="date" class="text-input" style="width:150px;" value="${reportState.start}" onchange="reportState.start=this.value; renderView();" />
             <span class="text-muted">—</span>
-            <input type="date" class="text-input" style="width:150px;" value="${reportFilter.end}" onchange="reportFilter.end=this.value; renderView();" />
-            <button class="btn btn-sm" onclick="reportFilter={start:'',end:''}; renderView();">Sıfırla</button>
+            <input type="date" class="text-input" style="width:150px;" value="${reportState.end}" onchange="reportState.end=this.value; renderView();" />
+            <button class="btn btn-sm" onclick="reportState.start=''; reportState.end=''; renderView();">Tarihi Sıfırla</button>
           </div>
-          <button class="btn btn-green btn-sm" onclick="exportCSV()">Excel (CSV) İndir</button>
+          <button class="btn btn-green btn-sm" onclick="exportActiveReportCSV()">Excel (CSV) İndir</button>
         </div>
 
-        <div class="grid-2">
-          <div class="card card-pad">
-            <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
-              <strong>En Çok Alım Yapılan Tedarikçiler</strong>
-              <span class="badge badge-red">${fmtTL(totAlis)}</span>
-            </div>
-            ${supRank.length === 0 ? `<p class="text-muted">Seçili dönemde alış yok.</p>` : supRank.map((s, i) => {
-              const pct = totAlis > 0 ? ((s.total / totAlis) * 100).toFixed(1) : 0;
-              return `
-                <div style="margin-bottom:12px;">
-                  <div style="display:flex; justify-content:space-between; font-size:12.5px;">
-                    <span>${i+1}. <strong>${esc(s.name)}</strong> (${s.count} fiş)</span>
-                    <span class="text-red"><strong>${fmtTL(s.total)}</strong> (%${pct})</span>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--red);"></div></div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <div class="card card-pad">
-            <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
-              <strong>En Çok Satış Yapılan Müşteriler</strong>
-              <span class="badge badge-green">${fmtTL(totSatis)}</span>
-            </div>
-            ${cusRank.length === 0 ? `<p class="text-muted">Seçili dönemde satış yok.</p>` : cusRank.map((s, i) => {
-              const pct = totSatis > 0 ? ((s.total / totSatis) * 100).toFixed(1) : 0;
-              return `
-                <div style="margin-bottom:12px;">
-                  <div style="display:flex; justify-content:space-between; font-size:12.5px;">
-                    <span>${i+1}. <strong>${esc(s.name)}</strong> (${s.count} fiş)</span>
-                    <span class="text-green"><strong>${fmtTL(s.total)}</strong> (%${pct})</span>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--green);"></div></div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <!-- Genel Cari Mizan -->
         <div class="card">
-          <div class="card-header"><div class="card-title">Genel Cari Mizan Özeti</div></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Cari</th><th class="num">Toplam Alış</th><th class="num">Toplam Satış</th><th class="num">Bakiye</th></tr></thead>
-              <tbody>
-                ${Object.values(m.cariMap).map(s => `
-                  <tr>
-                    <td><strong>${esc(s.cari.name)}</strong></td>
-                    <td class="num">${fmtTL(s.totalPurchase)}</td>
-                    <td class="num">${fmtTL(s.totalSale)}</td>
-                    <td class="num ${s.balance > 0 ? 'text-green' : s.balance < 0 ? 'text-red' : 'text-muted'}">
-                      <strong>${fmtTL(Math.abs(s.balance))} ${s.balance > 0 ? '(Alacak)' : s.balance < 0 ? '(Borç)' : ''}</strong>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+          <div class="card-header">
+            <div class="card-title">${tabs.find(t => t.id === reportState.active).title}</div>
+            ${reportState.active !== 'mizan' ? `<span class="badge badge-blue">Toplam: ${fmtTL(grand)}</span>` : ''}
           </div>
+          <div class="table-wrap">${tableHtml}</div>
         </div>
       `;
     }
 
-    function exportCSV() {
+    function exportActiveReportCSV() {
       const comp = getCompany();
-      const m = computeCompanyMetrics(comp);
-      const header = ['Cari', 'Tip', 'Toplam Alış (TL)', 'Toplam Satış (TL)', 'Net Bakiye (TL)'];
-      const rows = Object.values(m.cariMap).map(s => [
-        s.cari.name, s.cari.type, s.totalPurchase, s.totalSale, s.balance
-      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'));
-      const csv = '\uFEFF' + [header.join(';'), ...rows].join('\n');
-      downloadBlob(csv, `${comp.name}_mizan_rapor.csv`, 'text/csv;charset=utf-8;');
-      toast('Excel (CSV) dosyası indirildi.');
+      const { grand, rows } = getReportData(comp);
+      if (rows.length === 0) { toast('Dışa aktarılacak veri yok.', 'error'); return; }
+
+      let header = [], lines = [];
+      if (reportState.active === 'top_purchased_products' || reportState.active === 'top_sold_products') {
+        header = ['Ürün Adı', 'Miktar', 'Birim', 'Toplam Tutar (TL)', 'Pay (%)'];
+        lines = rows.map(r => [r.name, r.qty, r.unit, r.total, grand > 0 ? ((r.total/grand)*100).toFixed(1) : '0']);
+      } else if (reportState.active === 'top_customers' || reportState.active === 'top_suppliers') {
+        header = ['Cari', 'Fiş Adedi', 'Toplam Tutar (TL)', 'Pay (%)', 'Güncel Bakiye (TL)'];
+        lines = rows.map(r => [r.name, r.count, r.total, grand > 0 ? ((r.total/grand)*100).toFixed(1) : '0', r.balance]);
+      } else {
+        header = ['Cari', 'Tip', 'Toplam Alış (TL)', 'Toplam Satış (TL)', 'Net Bakiye (TL)'];
+        lines = rows.map(s => [s.cari.name, s.cari.type, s.totalPurchase, s.totalSale, s.balance]);
+      }
+
+      const csv = '\uFEFF' + [header.join(';'), ...lines.map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'))].join('\n');
+      downloadBlob(csv, `CariX_${comp.name}_${reportState.active}.csv`, 'text/csv;charset=utf-8;');
+      toast('Rapor Excel (CSV) olarak indirildi.');
     }
 
-    // ================= 6. AYARLAR & GOOGLE DRIVE SENKRON =================
+    // ================= 6. AYARLAR & DRIVE SENKRON =================
     function renderAyarlar(root) {
       root.innerHTML = `
         <div class="grid-2">
           <div class="card card-pad" style="display:flex; flex-direction:column; gap:14px;">
-            <div class="card-title">Otomatik Google Drive Senkronizasyonu</div>
+            <div class="card-title">Google Drive Otomatik Senkronizasyon</div>
             <p class="text-muted" style="font-size:12.5px;">Google Apps Script Web App URL adresinizi girerek her işlemde arka planda otomatik Drive yedeği alabilirsiniz.</p>
             <div class="form-group">
               <label>Google Apps Script Web App URL</label>
@@ -2264,7 +2434,7 @@
             </div>
             <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
               <input type="checkbox" id="set-auto-sync" ${state.settings.autoSync ? 'checked' : ''} />
-              Her işlemde arka planda otomatik Drive'a yedekle
+              Her işlemde otomatik Drive'a yedekle
             </label>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn btn-primary btn-sm" onclick="saveDriveSettings()">Ayarları Kaydet</button>
@@ -2274,12 +2444,12 @@
           </div>
 
           <div class="card card-pad" style="display:flex; flex-direction:column; gap:14px;">
-            <div class="card-title">Güvenlik (PIN Kilidi) &amp; Manuel Yedekleme</div>
+            <div class="card-title">Güvenlik (Şifre Değiştir) &amp; Yedekleme</div>
             <div class="form-group">
-              <label>Opsiyonel Giriş PIN Kodu (Boş bırakılırsa kapalıdır)</label>
+              <label>Yeni Giriş Şifresi / PIN (En az 4 karakter)</label>
               <div style="display:flex; gap:8px;">
-                <input type="password" id="set-pin" class="text-input" value="${esc(state.settings.pin || '')}" placeholder="Örn: 1234" />
-                <button class="btn btn-primary btn-sm" onclick="savePinSetting()">PIN Kaydet</button>
+                <input type="password" id="set-new-pass" class="text-input" placeholder="Yeni şifre girin..." />
+                <button class="btn btn-primary btn-sm" onclick="changePassword()">Şifreyi Güncelle</button>
               </div>
             </div>
             <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
@@ -2288,7 +2458,7 @@
                 JSON Yedek Yükle
                 <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
               </label>
-              <button class="btn btn-red btn-sm" onclick="resetDemo()">Demo Verilerini Sıfırla</button>
+              <button class="btn btn-red btn-sm" onclick="resetAllData()">Tüm Verileri Sıfırla</button>
             </div>
           </div>
         </div>
@@ -2303,24 +2473,17 @@
       toast('Drive ayarları kaydedildi.');
     }
 
-    function savePinSetting() {
-      state.settings.pin = document.getElementById('set-pin').value.trim();
+    function changePassword() {
+      const np = document.getElementById('set-new-pass').value.trim();
+      if (np.length < 4) { toast('Şifre en az 4 karakter olmalıdır.', 'error'); return; }
+      state.settings.password = np;
       saveState();
-      toast(state.settings.pin ? 'Giriş PIN kilidi aktif edildi.' : 'PIN kilidi kapatıldı.');
-    }
-
-    function unlockApp(e) {
-      e.preventDefault();
-      const val = document.getElementById('pin-input').value;
-      if (val === state.settings.pin) {
-        document.getElementById('pin-overlay').classList.remove('open');
-      } else {
-        toast('Hatalı PIN kodu!', 'error');
-      }
+      document.getElementById('set-new-pass').value = '';
+      toast('Giriş şifreniz güncellendi.');
     }
 
     function exportJSON() {
-      downloadBlob(JSON.stringify(state, null, 2), `tekstil_muhasebe_v2_${todayISO()}.json`, 'application/json');
+      downloadBlob(JSON.stringify(state, null, 2), `CariX_Yedek_${todayISO()}.json`, 'application/json');
       toast('JSON yedeği indirildi.');
     }
 
@@ -2335,7 +2498,7 @@
           state = parsed;
           saveState(true);
           renderCompanySwitcher();
-          renderView();
+          navigate('dashboard');
           toast('JSON yedeği geri yüklendi.');
         } catch { toast('Geçersiz yedek dosyası!', 'error'); }
       };
@@ -2343,13 +2506,14 @@
       e.target.value = '';
     }
 
-    function resetDemo() {
-      askConfirm('Demo Verilerini Sıfırla', 'Tüm mevcut veriler silinip Bünyamin Tekstil ve Ayşe Konfeksiyon örnek verileri yüklenecek.', () => {
-        state = createDemoState();
-        saveState(true);
+    function resetAllData() {
+      askConfirm('Tüm Verileri Sıfırla', 'Tüm firmalar, cariler, fişler ve ödemeler silinecek (şifreniz korunur). Emin misiniz?', () => {
+        state.companies = [];
+        state.activeCompanyId = null;
+        saveState();
         renderCompanySwitcher();
-        renderView();
-        toast('Demo verileri yüklendi.');
+        navigate('dashboard');
+        toast('Tüm veriler sıfırlandı.', 'info');
       });
     }
 
@@ -2362,7 +2526,6 @@
       document.body.removeChild(a); URL.revokeObjectURL(url);
     }
 
-    // --- YAZDIRMA & MODAL YARDIMCILARI ---
     function printArea(elementId) {
       const src = document.getElementById(elementId);
       const zone = document.getElementById('print-zone');
@@ -2383,14 +2546,10 @@
     // --- BAŞLATMA ---
     window.onload = function () {
       loadState();
-      if (state.settings.pin) {
-        document.getElementById('pin-overlay').classList.add('open');
-      }
-      if (state.settings.driveUrl) {
-        updateSyncBadge('ok', 'Drive Hazır');
-      }
+      if (state.settings.driveUrl) updateSyncBadge('ok', 'Drive Hazır');
       renderCompanySwitcher();
       navigate('dashboard');
+      showAuthScreen();
     };
   </script>
 </body>
